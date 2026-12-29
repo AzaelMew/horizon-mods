@@ -30,6 +30,82 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.48"
+published = "2026-12-26"
+game = "26.4.1"
+file = "silentgear.hmod"
+sha256 = "4c373594b016cb283580087fba650fd080811cb476eaa7d35e5c7f4486e6634a"
+changelog = """silentgear 0.2.48 — PR #4008 second texture compliance round and version-record cleanup. Changes: - Replaced the 11 Minecraft-derived item textures listed in the PR #4008 second review (NikitaMGrimm, 2026-12-26): elytra/main_generic_hc.png and part/rod.png are deleted and their models name minecraft:item/elytra and minecraft:item/stick directly; the nine tool textures (sword, pickaxe, axe, shovel, hoe, trident, crossbow, shears, bow) are repainted with our own silhouettes and blue-steel/wood palette by tools/gen_textures.py, with matching own _highlight overlays. - A wider scan of the whole assets/ tree found and fixed the same defect in dagger/main_generic_hc.png (cropped iron_sword), arrow/main_generic_hc.png (cropped arrow), part/fletching.png (recoloured feather), part/lining_cloth.png (recoloured leather), shield/main_generic_hc.png, blueprint.png/blueprint_paper.png and all 21 blueprint_<gear>.png icons (white silhouettes matching vanilla item/GUI-slot masks); all repainted as own art, blueprint icons as a two-tone ink-rim/pale-cyan stencil. python3 tools/gen_textures.py --check exits 0; the 67-PNG tree and 67-PNG package have zero vanilla byte/pixel/recolour/crop/shift matches against the 4010 prepared 26.4.1 vanilla PNGs. - Per review, the noncompliant 0.2.46 and 0.2.47 [[versions]] records were removed from the existing PR #4008 branch entry; the entry now lists 0.2.48, 0.2.45, ... (newest first) and 0.2.48 is the only new record. - Hosted proof (GitHub Actions, pin ee172b7b26ebc080a62d0914363e5e3c4de68c84, mixins 4b21053b491513f3991272cca1898e39889de06c, game 26.4.1, run 51952681555, head 27ba705ba4991abc30cf83d59e201a4db818906a, branch test/github-actions-silentgear): fmt EXIT:0; unit 209 passed / 0 failed EXIT:0; clippy -D warnings EXIT:0 (0 warnings); package build x2 byte-identical (BUILD_CMP=identical); check EXIT:0; fits EXIT:0; default e2e PASS + EXIT:0; inverted SELFTEST=gear-station-chestplate FAIL + EXIT:1; SHOT_GATE=PASS frames=18 (all frames read-open with the native read tool, verdicts recorded, PNGs deleted). - Package: 246,033 B, sha256 4c373594b016cb283580087fba650fd080811cb476eaa7d35e5c7f4486e6634a (333 entries; 67 texture PNGs, zero vanilla-derived texture bytes)."""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-23"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "03494592c416ebbfde5abf86406217c202467ca9aca73dcced57edc8892ed52c"
+changelog = """silentgear 0.2.45: station bow chain — part_material keeps a uniform part material's own operations (string cord's draw MULTIPLY_BASE no longer lost), bare_part cord->string; STATION_ITEMS + bow/bow_limbs/bow_blueprint/crossbow_limbs/cord; carried gear/{bow_main,bow}.json byte-identical; e2e GS bow phase + SELFTEST=gear-station-bow. Hosted green run 51429202844 (GitHub ubuntu-24.04, selftest_name=gear-station-bow): 201 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 251,484 B sha256 03494592c416ebbfde5abf86406217c202467ca9aca73dcced57edc8892ed52c, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 14 frames read-open/deleted, SHOT_GATE=PASS; red 51385576904 (199 passed/2 failed).
+"""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-23"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "0e057182ab842b1479e895d129e5b3ae6bc02b91d1ce8e6457e44375c776f991"
+changelog = """Sword station material chain (assemble_for_gear/station_gear slot-mapped part_material and bare_part; 4 new tests) plus c666da0 re-cut and the arrow_loose hook fix (c666da0 ItemInfo::is matches content items by vanilla template so BowItem.releaseUsing also fired for silentgear:bow beside the port's release; arrow_loose cancels the engine shot). Hosted green run 51354642859 (GitHub): 197 tests, fmt/clippy clean, package built twice byte-identical 249,855 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=gear-station-sword EXIT:1, 11 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 0e057182ab842b1479e895d129e5b3ae6bc02b91d1ce8e6457e44375c776f991.
+"""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-22"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "ade25e191f082b463c374fe06c32cd39cb4e1301d3a7455f8363c508c41c9836"
+changelog = """Gear crafting and compound part recipe types (0.2.43): silentgear:gear_crafting and silentgear:compound_part registered as crafting serializers via CraftingRecipeKind; pickaxe chain carried and proven in a vanilla crafting table (compound slot gives silentgear:pickaxe_head with part NBT harvest_tier iron, materials iron x3, durability 250, enchantment_value 14, harvest_speed 6.0, part_type main; blueprint 1 reusable; gear slot gives silentgear:pickaxe and consumes head+rod; axe-head mismatch gives empty result; station UI frames captured); 193 tests (+7, red 50976854735 186 passed/7 failed, green 51032879191 Sengi + SELFTEST=gear-station FAIL EXIT:1; fmt/clippy/package x2 246,895 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=11). Package sha256 ade25e191f082b463c374fe06c32cd39cb4e1301d3a7455f8363c508c41c9836. Gaps: per-stack attribute rows not written in crafting; rod without part folds as wood; material recipes not carried."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-22"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "7de15340f7b03e8e5c2fed725648a66f73a0b02a4c427379add9d33596500dc2"
+changelog = """Enchantable at the assembled value (0.2.42): tool_patch appends minecraft:enchantable {value: folded enchantment_value} for every gear except arrow; 184 tests (+2); red 50849345973 (182 passed, 2 failed EXIT:101); green 50962181186 on Sengi (fmt/clippy EXIT:0, 184 passed, 0 warnings, package x2 identical 234,167 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE 11 frames read-open/deleted, SELFTEST=enchant-value FAIL EXIT:1); parsed iron NBT enchantable 14, diamond 10, table cost rows [8,11,30], stripped [0,0,0], third row 30 proves 15-power ring. Package sha256 7de15340f7b03e8e5c2fed725648a66f73a0b02a4c427379add9d33596500dc2.
+"""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-21"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "688e547b974f4f30596edd4ec64e1dfbca705f5ebcc7835701f19aa68bf46ca7"
+changelog = """Trident attack fold: GearTypes.TRIDENT is HYBRID_WEAPON (sibling of MELEE); carried trident_prongs.json carries attack_damage ADD 4.0 / attack_speed ADD 1.1; one ATTACK_DAMAGE property feeds both melee row and throw formula already folded at 6.0/7.0 since 0.2.21; derived rows 6.0/1.1 iron and 7.0/1.1 diamond, drops 6.888/7.872 (below template 8.856). In game parsed iron trident 20.0 -> 13.11199951171875 (drop 6.88800048828125), diamond 20.0 -> 12.128000259399414 (drop 7.871999740600586). Red hosted 50805743880 (180 passed 2 failed EXIT:101); green 50823638340 (182 passed 0 failed, clippy 0 warnings, package x2 identical 233,328 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 10 frames read-open/deleted). Package sha256 688e547b974f4f30596edd4ec64e1dfbca705f5ebcc7835701f19aa68bf46ca7."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-21"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "c7c5dd6fba94b313fca68cec49d979e0259ef8b1de195f3edd89e312e313cbf5"
+changelog = """Harvest tool attack fold: runtime assemble_harvest_tool + attack/speed folding (axe_head 5.0/+1.0, pickaxe 1.0/+1.2, shovel 1.5/+1.0, hoe MULTIPLY_BASE -1.0/+3.0, hammer 4.0/+0.8, excavator 2.0/+1.0, sickle 1.0/+2.2); brief corrected from artifact: diamond axe folds to 8.0 (iron template row), legs iron 7.0, diamond 8.0, lumium 9.0. 2 new unit tests (180 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50733207035 (E0425 EXIT:101), greens 50742783217 (e2e harness flake fixed) and 50788722549 (180 passed, BUILD_CMP=identical 231,915 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=8 read-open/deleted; axe hits iron 7.0 -> 7.871999740600586, diamond 8.0 -> 8.855999946594238, lumium 9.0 -> 9.84000015258789 at 0.984 zombie factor; inverted SELFTEST=attack-fold-tools FAIL EXIT:1). Package sha256 c7c5dd6fba94b313fca68cec49d979e0259ef8b1de195f3edd89e312e313cbf5."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-21"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "7db8306a287dafbbc64d146452064aaa7a7f44da44291ba2c26d166c9c9c5bab"
+changelog = """Attack-speed fold: sword blade speed ADD 1.6, dagger 2.8; material speeds; attack_attribute_rows; 178 tests, 0 warnings; hosted red 50673393507 (15 errors), green 50718490276 SHOT_GATE=PASS frames=7 (read-open/deleted), default e2e PASS EXIT:0 (iron sword partial drop 2.865222930908203 = 12.5-delay curve at ticker 7; iron dagger 3.935999870300291 = saturated 20/2.8 charge; template at ticker 7 reads 1.87204608) and SELFTEST=attack-speed EXIT:1 (dagger drop 3.936 expected 1.5875). Package built twice byte-identical (229,658 B, sha256 7db8306a287dafbbc64d146452064aaa7a7f44da44291ba2c26d166c9c9c5bab), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "21bc65750f7c66e6826836071ef3c5e204082f385aff2bb5a7c40772c4514e47"
+changelog = """Weapon attack fold: held stack attribute_modifiers replace template's, folding sword 5.0/6.0 and dagger 3.0/3.5 attack damage onto material base; 176 tests, 0 warnings; hosted red 50650947337 (six E0425 missing symbols), green 50661778430 SHOT_GATE=PASS frames=6 (read-open/deleted), default e2e PASS EXIT:0 (ATK drops iron sword 5.904, diamond sword 6.888, iron dagger 3.936, diamond dagger 4.428 on 2-armour zombie 0.984) and SELFTEST=attack-fold EXIT:1 naming folded 6.0 vs template 5.0. Package built twice byte-identical (227,724 B, sha256 21bc65750f7c66e6826836071ef3c5e204082f385aff2bb5a7c40772c4514e47), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-20"
 game = "26.3"

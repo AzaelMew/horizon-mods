@@ -46,14 +46,13 @@ pub(crate) fn hides(uuid: u128, kind: Kind) -> bool {
     matches!(&*guard, Some(Ok(prefs)) if prefs.hides(uuid, kind))
 }
 
-/// Tells the game which of its own lines `uuid` is not sent.
-fn apply(game: &mut Game<'_>, uuid: u128) {
+/// Tells the game which of its own lines `uuid` is not sent. False when the game didn't take it.
+fn apply(game: &mut Game<'_>, uuid: u128) -> bool {
     let Some(lines) = with_prefs(game, |p| p.server_lines(uuid)) else {
-        return;
+        return false;
     };
-    if let Some(player) = game.player_ref(uuid) {
-        player.hide_messages(game.h, &lines);
-    }
+    game.player_ref(uuid)
+        .is_some_and(|player| player.hide_messages(game.h, &lines))
 }
 
 /// A player joined: what they turned off before holds again.
@@ -75,10 +74,13 @@ pub(crate) fn perform(
     let result = with_prefs(game, |p| p.command(player.uuid, command)).flatten();
     let out = match result {
         Some((out, changed)) => {
-            if changed.is_some() {
-                apply(game, player.uuid);
+            if changed.is_some() && !apply(game, player.uuid) {
+                vec![Out::Error(
+                    "Saved, but the server didn't take the change. Rejoin to apply it.".into(),
+                )]
+            } else {
+                out
             }
-            out
         }
         None => vec![Out::Error(
             "Chat settings are off: chatprefs.json can't be read (see the server log).".into(),

@@ -33,6 +33,49 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-25"
+game = "26.4.1"
+file = "mekanismgenerators.hmod"
+sha256 = "8db67a8126568233da5a649c226f92cba3da29145e88f2c6c00caea7031cdf23"
+changelog = """The Wind, Bio and Gas-Burning Generators' outline and collision are now their own upstream BlockShapes (21, 6 and 23 boxes, rotated with facing, volumes 5468.765, 3936.199 and 2785.51415552 px^3 instead of the barrel template's 4096 px^3 cube), published by each block entity through shapes_from_block_entity + BlockEntityRef::set_shapes. Proven hosted on Horizon ee172b7 / game 26.4.1 (launcher 0.2.123): 204 unit tests, clippy 0 warnings, package check/fits EXIT:0, two byte-identical builds (282063 B, sha256 8db67a8126568233da5a649c226f92cba3da29145e88f2c6c00caea7031cdf23), full e2e PASS + EXIT:0 with 6 read-open frames and the inverted SELFTEST=wind-shape EXIT:1."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-24"
+game = "26.4.1"
+file = "mekanismgenerators.hmod"
+sha256 = "ed2ac99ef77e57a1bff73354655f4e1ce0424dcc91a9d0094ba202995e262e67"
+changelog = """mekanismgenerators 0.2.28: ee172b7 re-cut and the Solar Generator block-entity 10-box panel shape — runtime SOLAR_GENERATOR_SHAPE/solar_generator_shape with four tests, solar_generator publishes the shape via set_shapes and the declaration sets shapes_from_block_entity; the level reads upstream's 10-box outline/collision (union [0,0,0,16,8,16], volume 828 vs cube 4096) and a dropped player stops at 100.5 vs 101.0 on stone; ee172b7 adaptation removes ModContainer/ModEnergyBuffer facing fields and ScreenSlot; four obsolete neoforge:item_exists recipe conditions removed for 26.4.1. Hosted green run 51631911947 (GitHub ubuntu-24.04, head d7685663): 192 tests, package 278,520 B sha256 ed2ac99ef77e57a1bff73354655f4e1ce0424dcc91a9d0094ba202995e262e67, default e2e PASS EXIT:0, inverted SELFTEST=solar-shape EXIT:1, SHOT_GATE=PASS with 6 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "7c5d1b69dbe7e0205a6331d73fb53bb3ad9c1c374c9ae92fe533e0bccf6a170d"
+changelog = """mekanismgenerators 0.2.26: Heat Generator's own outline/collision from upstream BlockShapes.HEAT_GENERATOR (16 boxes, rotated with facing) via shapes_from_block_entity + BlockEntityRef::set_shapes following advanced-solar pattern; SolarFacing renamed HorizontalFacing (shared), publish_shape/in_place_level moved to lib.rs shared by both generators. Hosted green run 51433787995 (GitHub ubuntu-24.04): 188 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 277,370 B sha256 7c5d1b69dbe7e0205a6331d73fb53bb3ad9c1c374c9ae92fe533e0bccf6a170d, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=shape EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS (shape reads 33 engine boxes, union volume 3642.0000 vs cube 4096); red 51428823568 (12 errors).
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "be1d6f545017831e18f7d3d4adfea8bd8f4651422ae18eaa4941cc0280439b29"
+changelog = """Advanced solar generator block-entity shape at c666da0: ADVANCED_SOLAR_SHAPE carries upstream BlockShapes.ADVANCED_SOLAR_GENERATOR's 17 boxes after move(0,1,0), rotated by SolarFacing; the tick publishes BlockEntityShapes (outline = collision) via BlockEntityRef::set_shapes through block_entity_identity; data declares shapes_from_block_entity; /mekanismgenerators shape <pos> prints outline and collision box counts/boxes from the level shape tables. In game the readout is outline 26 boxes, collision 26 boxes, union [-16,-15,-16,32,33,32], volume 5628.0000; the player-drop differential stops at 102.0625 where a full cube stops at 101.0; inverted SELFTEST=shape fails EXIT:1. Red 51397308119; hosted green run 51408494183 (GitHub ubuntu-24.04): 184 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 275,533 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, 6 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 be1d6f545017831e18f7d3d4adfea8bd8f4651422ae18eaa4941cc0280439b29.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "b8b0b6113e7def47bbded3dd5531da2ab1eb873a1db33add597dc41340e1ae72"
+changelog = """c666da0 re-cut of mekanismgenerators (ModEnergyBuffer/ModContainer facing None, ScreenSlot Option<ScreenSlot>; advanced_solar.json fixed, legacy recipe ingredient objects converted to string form, two unknown items gated with neoforge:item_exists, parent branch staged from its c666da0-green branch); re-gated blocked families remain unchanged (disperser plane blocked on parent surface, steam-as-chemical/heat blocked on capability types). Hosted green run 51372552925 (GitHub): 180 tests, fmt/clippy clean, package built twice byte-identical 271,156 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 b8b0b6113e7def47bbded3dd5531da2ab1eb873a1db33add597dc41340e1ae72.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-19"
 game = "26.3"

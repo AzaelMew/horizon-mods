@@ -31,6 +31,32 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-26"
+game = "26.4.1"
+file = "evilcraft.hmod"
+sha256 = "647f01b8266a7bdbddddcdd1ef8cb5747f4aed912c72e0e3bcef5f8c9ab073dc"
+changelog = """0.2.38 - PR #3985 texture-compliance fix: the four older Mojang-derived textures the reviewer found are replaced with the port's own pixel art, painted from scratch by tools/gen_textures.py (stdlib-only, --check green): block/dark_ore.png (was block/redstone_ore recoloured, 206/256 px), block/dark_ore_deepslate.png (was block/deepslate_redstone_ore recoloured, 201/256 px), item/blook.png (was item/book recoloured red) and block/undead_log_stripped.png (was block/stripped_oak_log recoloured red). A whole-tree scan against the prepared 26.4.1 vanilla atlas also found six further silhouette/recolour derivatives, all replaced by the same generator: item/weather_container.png (glass_bottle/potion), item/weather_container_overlay.png (potion_overlay), item/bowl_of_promises_empty.png and item/bowl_of_promises_dusted.png (bowl), item/dark_gem_crushed.png (dust pile) and item/environmental_accumulation_core.png (ender_eye/ender_pearl). Every replacement has zero exact pixel matches and zero identical non-opaque alpha masks against every vanilla texture (the full tree was scanned for exact, recolour, shift and crop matches); the package carries zero vanilla-derived texture bytes. Per the reviewer's record cleanup, the 0.2.36 and 0.2.37 records are removed from the PR entry (0.2.36 still carried the old beam.png and 0.2.37 carried the four old textures); this 0.2.38 record sits above the older compliant versions. Hosted green run 51952627795 (ee172b7 / 26.4.1): 195 tests, 0 clippy warnings, fmt EXIT:0, two byte-identical builds 445,604 B sha256 e2bd0f34482e6da5d91276165f996430c7c0143e031daef60d63b1e127d3212e, CHECK_EXIT=0, FITS_EXIT=0, default e2e PASS + EXIT:0 with 20 frames (SHOT_GATE=PASS) and inverted SELFTEST=1 FAIL + EXIT:1. Delivered evilcraft.hmod 442,784 B sha256 647f01b8266a7bdbddddcdd1ef8cb5747f4aed912c72e0e3bcef5f8c9ab073dc after the established post-mirror probe Cargo.lock strip (runtime byte-identical b35c214952d4; no code changed)."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-23"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "47ee2f2933f4ba807c4d121bb3c0e77ab724f29669ae5e9309ad9972cf132603"
+changelog = """Box of Eternal Closure's lid family re-proven at c666da0 (closed box lid reads 0, empty-hand click opens and releases the stored spirit, closed/open frames recorded) plus c666da0 re-cut fixes (PlacementContext.source -> PlacementSource, Screen.slots -> Vec<Option<ScreenSlot>>, carried infuser recipe tables included via cfg(test) since native compile excludes data, CARRIED_COUNT 26) and the unloaded-End-chunk e2e fix. Hosted green run 51356114436 (Sengi): 185 tests, fmt/clippy clean, package built twice byte-identical 440,568 B (ad677a5f); delivered 438,054 B sha256 47ee2f2933f4ba807c4d121bb3c0e77ab724f29669ae5e9309ad9972cf132603 after the established post-mirror packaging corrections (probe Cargo.lock stripped, LICENSE-NOTICE refreshed; runtime byte-identical 5f76777feb59). CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 17 frames read-open/deleted, SHOT_GATE=PASS.
+"""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "6bf0f5274868e4684fffbe587f6df4bf5b40d069053058dcd1870bb7f18671b3"
+changelog = """Vengeance Spirit and Box of Eternal Closure capture: evilcraft:vengeance_spirit living content type (copies minecraft:zombie, SpiritData attachment with inner entity, remaining life, frost; frost pauses life, life end removes it); box_of_eternal_closure block entity searches 10 blocks for nearest frozen non-swarm spirit, pulls 0.25 blocks/tick, captures inner id when box grown by 0.5 reaches it; survival break drop carries custom_data spirit, placing merges back; /evilcraft spirit and box readouts; 172 tests, 0 warnings; hosted red 50637703367 (166 passed 5 failed), green 50709202127 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (frozen zombie 9 blocks captured, 12 blocks not target, unfrozen 6 blocks never taken; Spirit Furnace reads zombie; Spirit Reanimator 2,500 mB -> spirit_spawn_egg@1 zombie) and SELFTEST=1 / SELFTEST=spirit EXIT:1. Package 426,310 B, sha256 6bf0f5274868e4684fffbe587f6df4bf5b40d069053058dcd1870bb7f18671b3, verify-sdk 1/1, check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-20"
 game = "26.3"

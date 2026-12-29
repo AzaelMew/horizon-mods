@@ -57,6 +57,23 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-22"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "e19e9fabd9ef984862ea5e9a2722972233cfe92553e4031a4863d0b6e2edb377"
+changelog = """Poisonous potato staff component (0.2.25): rootsclassic:poisonous_potato (ComponentPoisonousPotato, mana 24) ray-traces 4 + 2 * (int) size blocks and summons a real lightning bolt at the named position (poisonous_potato_reach + cast path); in-game default PASS: cow 1000.0 -> 990.0 from the real bolt, far cow untouched; 81 tests (+4, red 50674368755 4 E0425, green 50709333524 81 passed, family run 51139456592 default PASS + SELFTEST=poisonous_potato FAIL EXIT:1 naming the bolt; superseded harness-only attempts 50687989406/50712046095/51133657541); fmt/clippy/package x2 176,811 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 16 frames read-open/deleted). Package sha256 e19e9fabd9ef984862ea5e9a2722972233cfe92553e4031a4863d0b6e2edb377. Gaps: other six component effects not ported; bolt burn recorded not asserted."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "3b48d0caef2b3a56b7c9418cd4941487258cee264335c162aa0f25d5df678a22"
+changelog = """Radiant daisy staff component: radiant_steps/start/motion/box/damage/blindness/bounce/axis rules and cast_radiant_daisy beam walk 200+100*size steps starting caster+look*0.5, first living entity in ±0.25 box takes 12+3*(potency+bounce) and blindness 40+20*(potency+bounce), skips player under disablePVP, occluding bounce costs 0.5 potency; 80 tests, 0 warnings; hosted red 50658583055 (26 missing radiant symbols), green 50660852050 SHOT_GATE=PASS frames=15, default e2e PASS EXIT:0 (cow 1000.0->988.0 + blindness; off-line 10.0->10.0) and SELFTEST=radiant_daisy 50667945022 EXIT:1. Package built twice byte-identical (176,207 B, sha256 3b48d0caef2b3a56b7c9418cd4941487258cee264335c162aa0f25d5df678a22), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"

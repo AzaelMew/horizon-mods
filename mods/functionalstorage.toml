@@ -30,6 +30,83 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-26"
+game = "26.4.1"
+file = "functionalstorage.hmod"
+sha256 = "31fe92912c099771f7d90d2b30aabef728a89edacfb0a690b715e3493c91c7db"
+changelog = """functionalstorage 0.2.31: ender utility behaviour upgrades — EnderUtility/EnderUtilityPass and ender_utility_pass give the ender drawer its four-tick FUNCTIONAL_BEHAVIOR pass (puller/pusher/collector) beside the ten-tick void-consume cadence; tick_ender wires pull_items/push_items/collect_items and the redstone rule onto the shared EnderInventoryHandler store while the handler limit stays 8,192; e2e installs a puller in menu slot 301 with 4 stone in the north chest and proves the drawer reads 4/8192 minecraft:stone with chest 0 while the no-upgrade twin stays 0/8192 empty with chest 4, and SELFTEST=enderutility inverts the pulled count. Hosted green run 51710332475 plus family inversion 51760155525 (GitHub ubuntu-24.04, head 9d1d24f2): 150 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 359,493 B sha256 31fe92912c099771f7d90d2b30aabef728a89edacfb0a690b715e3493c91c7db, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 42 frames read-open across both runs with sha256 hashes and verdict recorded, PNGs deleted, SHOT_GATE=PASS."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-24"
+game = "26.4.1"
+file = "functionalstorage.hmod"
+sha256 = "e81bcb36789fe89e51a6b2aa8d553f9a37d1b8140bef5dc9deea8720bf26342a"
+changelog = """functionalstorage 0.2.30: ee172b7 re-cut and the ender void upgrade — ender_upgrade_due (every 10 ticks) and void_consumed (one void upgrade from a utility slot into the shared store's void flag) plus tick_ender; the ee172b7 API adaptation updates Screen.slots, the block_entity_capability closure and drops ModContainer.facing, and clear_kept_container fixes barrel-template break spill; e2e fills two ender drawers to 8192/8192, installs the void upgrade, proves the overflow leaves 8192/8192 with 0 stone in hand while the no-void twin holds 64, and SELFTEST=void inverts the capped readout. Hosted green run 51631906413 plus inversion 51637659785 (GitHub ubuntu-24.04, head 0dc9be8f): 148 tests, package 358,235 B sha256 e81bcb36789fe89e51a6b2aa8d553f9a37d1b8140bef5dc9deea8720bf26342a, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 40 frames read-open across both runs with sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-23"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "d0c979bf1752827a1c1e559ffcc96117fd71f688dcf6aba629eca42192322b22"
+changelog = """functionalstorage 0.2.29: ender drawer upgrades + creative shared-store rule — ender drawer container/menu/screen carry shared view plus upstream's 3 utility slots (storage slots 0, getUtilitySlotAmount 3); tick applies creative rule to shared store (flag `vends` in store compound so every drawer of a frequency answers it) while limit stays handler's own 8,192; stash_ender carries upgN stacks and placement restores them; ender.json slots 1->4; fixed port defect where creative sync branch raised 15 to 64 on a full creative view + regression assertion. Hosted green run 51431867777 (GitHub ubuntu-24.04): 145 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 357,105 B sha256 d0c979bf1752827a1c1e559ffcc96117fd71f688dcf6aba629eca42192322b22, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, family inversion run 51438423958 EXIT:1, 19 frames read-open/deleted, SHOT_GATE=PASS; red 51408414021 (142 passed/3 failed).
+"""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-23"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "d893a734594483caad259f9c9bb1ed544dd394b1a22cccaa0491965ef93433f5"
+changelog = """Framed drawer family verified at c666da0 (front-framed style, controller menu/fluid menus, extension/fluid extension menus, compacting/fluid/upgrade/void/armory/ender fronts) plus c666da0 re-cut adaptations (block_entity_capability 4-arg provider, ModContainer.facing None, PlacementSource yaw helper, Screen.slots Option<ScreenSlot>). Hosted green run 51353247329 (GitHub): 143 tests, fmt/clippy clean, package built twice byte-identical 355,678 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, family inversion run 51363815111 FAIL EXIT:1, 18 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 d893a734594483caad259f9c9bb1ed544dd394b1a22cccaa0491965ef93433f5.
+"""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "94696b094c6c52b3b41f331678d7bc7fc35ca27e5559b03c8ceaa0d3769f937e"
+changelog = """Ender drawer (0.2.27): ender block/bases 128, is_ender/default_frequency, sync_view_seen; level-attachment frequency store on Holder::Level with read/write/mutate/tick, frequency-only break drop and placement restore, ender menu, linking tool frequency store/apply; block/item/model/recipes/loot/lang/tab/tag; 138 tests (+3 red 50980930075 133 passed/3 failed; iterations kept), green 50986961519 GitHub (fmt/clippy/package x2 336,136 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, selftest ender inversion 50995169748 EXIT:1, 17 frames read-open/deleted). Package sha256 94696b094c6c52b3b41f331678d7bc7fc35ca27e5559b03c8ceaa0d3769f937e.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "031be0dea85fa570b4389d4da27c47491630fa913c5e05060678223635609a48"
+changelog = """Armory cabinet (0.2.26): armory cabinet block + menu (32 slots, slot 300 chestplate stored/read back/withdrawn, stone refused cursor kept, break keeps 2 items and re-place restores readout); 133 tests (+3); reds 50928331912/50934653029/50944574034; green 50956190368 GitHub + armory inversion 50963432843 (FAIL EXIT:1); fmt/clippy EXIT:0, 0 warnings, package x2 identical 322,410 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, 16 frames read-open/deleted. Package sha256 031be0dea85fa570b4389d4da27c47491630fa913c5e05060678223635609a48.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-22"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "d58766843dcab783ec907cf30bfe13e85f09d2ef8c9bb92fdd4c9a8827d00fdd"
+changelog = """Extension fluid handler + fluid move upgrades (0.2.25): controller extension delegates FLUIDS to its controller (bucket click fills linked fluid_1 1000/32000 water and returns empty bucket; unlinked extension control keeps bucket); puller/pusher fluid move behaviors with 500 mB cap and pull target order; two new runtime rules. Red hosted 50799070478 (128 passed 2 failed EXIT:101; earlier 50791150163, 50803601670, 50809198004); green 50811031811 (130 passed 0 failed, clippy 0 warnings, package x2 identical 311,434 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic inversion EXIT:1); family inversions 50849451087 extensionfluid EXIT:1 and 50859930021 fluidmove EXIT:1; 15 frames read-open/deleted. Package sha256 d58766843dcab783ec907cf30bfe13e85f09d2ef8c9bb92fdd4c9a8827d00fdd."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "4fb1130750c28575a1ba0689715c69fef878557a28fd7cb86db3598cf86c19de"
+changelog = """Controller fluid aggregation: controller takes a water bucket and fills a linked fluid_1 to 1000/32000 minecraft:water (empty bucket returned); unlinked twin held 1000/32000 minecraft:lava and never appeared; readout "0 items in 4 drawers, fluid 1000 mB minecraft:water, range 16" (extension same); empty bucket drained it through the controller to 0/32000 empty returning a water bucket, unlinked twin untouched; 5 new runtime/support tests (128 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50728270910 (123 passed 5 failed EXIT:101), green 50762255946 (128 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=13 read-open/deleted; generic SELFTEST=1 FAIL EXIT:1; family SELFTEST 50772086472 selftest_name=controllerfluid FAIL EXIT:1). Package 309,574 B sha256 4fb1130750c28575a1ba0689715c69fef878557a28fd7cb86db3598cf86c19de."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-21"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "0f2661dbf7a1ca8c1217a993dc3e9ca77bf85d9fb6aea0e5d34789740372ef37"
+changelog = """Controller extension and controller range upgrades: StorageControllerExtensionTile delegates onSlotActivated/getStorage/getFluidHandler/toggleLocking to controller; StorageControllerTile.getStorageSlotAmount()=4; addConnectedDrawers range = base 8 x ModifyFactor(level/RANGE_DIVISOR 4); extension content + menu; controller 4 upgrade slots; 123 tests, 0 warnings; hosted red 50477531376 (118 passed 5 failed), green 50499668436 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 (extension linked, 15 items in 2 drawers range 8, far drawer refused, range 16 after copper upgrade, far drawer linked, upgrades scattered after controller break = 0, restored range 16) and SELFTEST=extension 50712804196 EXIT:1. Package built twice byte-identical (305,856 B, sha256 0f2661dbf7a1ca8c1217a993dc3e9ca77bf85d9fb6aea0e5d34789740372ef37), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"
@@ -135,17 +212,17 @@ sha256 = "780aa3e0ad699b29a3948c0bc45035d8460d816af5806322a26ff9d8ff2a2afe"
 changelog = """FunctionalStorage 0.2.3 recut @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update GH-primary run49598662873 SUCCESS route github/full GHcore93 Circle29631/30000: gate no Next-slice heading notes tail scoped=brief Task2 recut next workable gap quoted front-shows-item-without-count SDK BlockEntityDrawContext::text later slice deferred Next; licence0 dispatch0 precheck3 already-ported manifest0.2.2 horizon0a875da retired package99246B 244f5b8a merge main head0.2.2 ours 0.2.3 unused repo AdLf0208/functional_storage exists breaking grep NONE_USED. Recut repin-port.sh --bump patch --apply 0.2.3@7ec3f5b46c mixins unchanged Cargo aligned no source fixes. Evidence unit34 clippy/fmt0 e2e PASS left click68->67 stone hand1 sneaking10->0 emptied locked readout functionalstorage:spruce_1:0/2048 stone locked all10 drawer recipes craft SELFTEST FAIL drawer stored158 not0 EXIT1 no e2e-shots harness no frames text only. Package99377B 780aa3e0 x2 identical deployed root version-inside0.2.3 check0 fits7ec3f5b0 gates slice0 e2e8strict0 skills PASS cleanup target100K tmp deleted report var/migration/slice-functionalstorage-repop.md publishable yes Update fresh manual gh (no open PR checked; main records ascending 0.2.1/0.2.2 inserted newest-first top)."""
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
-game = "26.3"
-file = "functionalstorage.hmod"
-sha256 = "9b7d86b920c0d6d09fc292cce3296792150915f7830c3f08ef6b2672cd845854"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.2"
 published = "2026-11-21"
 game = "26.3"
 file = "functionalstorage.hmod"
 sha256 = "244f5b8aed23b1fe98cf2bbd348bb011df470bcd2fdc32087df6718f767d1df0"
 changelog = """Slice 2: the faithful left-click take, and the locked drawer's kind. The 0.1.0 ruling — that a block-entity write from `left_click_block` was reverted, so a take would duplicate — was re-checked at the new pin, as the campaign requires for a blocked item, and it no longer holds: the write persists. So upstream's take is back: one item, a whole stack while sneaking, the front panel only, inside a three-tick window; and a locked drawer keeps its kind when it is emptied, then takes its own kind back. Proven in game: a left click moves the drawer 68 to 67 with one stone in hand; a sneaking click takes the locked drawer's ten; the emptied locked drawer still reads its kind; and all ten drawer recipes craft, consume their ingredients and refuse a wrong shape."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "9b7d86b920c0d6d09fc292cce3296792150915f7830c3f08ef6b2672cd845854"
+changelog = """First release"""

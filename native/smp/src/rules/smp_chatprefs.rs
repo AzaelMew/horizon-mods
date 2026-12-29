@@ -153,9 +153,11 @@ impl ChatPrefs {
                     .flatten()
                     .map(|k| k.word().to_owned())
                     .collect();
-                if words.is_empty() {
-                    self.data.off.remove(&key);
-                } else {
+                // A hand-edited file can spell the same player another way.
+                self.data
+                    .off
+                    .retain(|k, _| smp_store::parse_uuid(k) != Some(uuid));
+                if !words.is_empty() {
                     self.data.off.insert(key, words);
                 }
                 if let Err(e) = smp_store::save_json(&self.path, &self.data) {
@@ -251,6 +253,22 @@ mod tests {
         );
         assert!(!p.hides(A, Kind::Nearby));
         assert!(ChatPrefs::open(&dir).unwrap().off.is_empty());
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn a_hand_edited_uuid_does_not_come_back_after_the_kind_is_turned_on() {
+        let dir = dir("spelling");
+        std::fs::write(
+            dir.join("chatprefs.json"),
+            r#"{"off":{"00000000000000000000000000000001":["death"]}}"#,
+        )
+        .unwrap();
+        ChatPrefs::open(&dir)
+            .unwrap()
+            .command(A, "chat death on")
+            .unwrap();
+        assert!(!ChatPrefs::open(&dir).unwrap().hides(A, Kind::Death));
         let _ = std::fs::remove_dir_all(dir);
     }
 

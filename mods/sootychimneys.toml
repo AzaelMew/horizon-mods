@@ -20,6 +20,22 @@ categories = ["decoration"]
 tags = ["homestead", "port"]
 
 [[versions]]
+version = "0.5.2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "sootychimneys.hmod"
+sha256 = "5c48da055e55de9e7bef21553d0a562697582fdb5fbcf9253e51bca409ba2f1d"
+changelog = "For Minecraft 26.4.1. No gameplay changes. Textures that were based on Minecraft's own are no longer in the file: two pictures for a recipe viewer, which this port never used, were deleted."
+
+[[versions]]
+version = "0.5.1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "sootychimneys.hmod"
+sha256 = "ace59a8265ea94f3ae7c6938778ef7485157987183eb40b87fb29f7abf4c627b"
+changelog = "For Minecraft 26.4.1 (Nightly 2026-12-24). No gameplay changes. 0.5.0 stays the version for 26.3."
+
+[[versions]]
 version = "0.5.0"
 published = "2026-11-19"
 game = "26.3"

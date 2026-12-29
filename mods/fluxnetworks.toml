@@ -31,6 +31,57 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-24"
+game = "26.4.1"
+file = "fluxnetworks.hmod"
+sha256 = "05196517312bb0576fb80c76d75542835b2cf8ee8c664be6626578066411f99c"
+changelog = """Device comparator signal and 26.4.1 re-cut (0.2.40): flux devices now answer a comparator beside them with their buffer's fill strength (0 to 15, the same value the /fluxnetworks info comparator column prints), announced only when the strength changes (runtime comparator_strength/comparator_announce, COMPARATOR table + reconcile_comparators in level_tick_post with update_neighbors(OutputSignal), DevicePart/ControllerPart has_analog_output/analog_output). Re-cut to Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1; SDK migration (Screen.slots Option<[f32; 2]> without ScreenSlot, no facing on ModEnergyBuffer/ModContainer, block_entity_capability_offer, neighbor_changed on LevelTicksHost). Proven in game (hosted green 51622456751, family inversion 51627760935 SELFTEST=comparator FAIL EXIT:1): a basic storage read wire 0/8/15 with lamp off/on/on at 0/1,000,000/2,000,000 FE, readout comparator equal at every step, and the same rig read a vanilla chest 0 empty and 1 with one diamond; 144 tests (+2), fmt/clippy 0 warnings, package x2 byte-identical 241,591 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST EXIT:1, SHOT_GATE=PASS 25 frames each run read-open/verdict/PNGs deleted. Package sha256 05196517312bb0576fb80c76d75542835b2cf8ee8c664be6626578066411f99c."""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-23"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "15213bbcf1509a687cc54a9e6700d6c3302210ee19df5c48089c347b9ed45a84"
+changelog = """Menu cell rides a device break (0.2.38): carried_cell_slots + saved_cell/with_cell, block_drops carries the menu cell, block_container_keeps_contents glue; in game cell before break flux_dust x16 -> cell after break and place flux_dust x16, empty cell stays empty; 142 tests (+2, red 51026704946 E0425, fmt red 51023386657, green 51029161859 GitHub + family inversion 51039228148 SELFTEST=menu-cell-carry FAIL EXIT:1; fmt/clippy/package x2 238,124 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 24 frames each run read-open/deleted). Package sha256 15213bbcf1509a687cc54a9e6700d6c3302210ee19df5c48089c347b9ed45a84."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-22"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "97c53f9fb24a14598043dc15f73509cebe27e68ba69a60521a6c6aac4f528eb6"
+changelog = """Device menu on every device type (0.2.37): menu_device_kind classifies plug, point, controller, basic and gargantuan storage (37-slot device menu, stone control playing); 140 tests; red 50945427951 E0425 menu_device_kind EXIT:101; green 50947923722 on GitHub (fmt/clippy EXIT:0, 140 passed, 0 warnings, package x2 identical 235,804 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST FAIL EXIT:1, 23 frames); family counterfactual 50962598634 on Sengi SELFTEST=menu-every-device FAIL EXIT:1; 6 frames read-open/deleted; controller/plug/point/basic/gargantuan storage screen:container 37 slots, stone controls screen:playing. Package sha256 97c53f9fb24a14598043dc15f73509cebe27e68ba69a60521a6c6aac4f528eb6.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-22"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "31f8ecfaabc609968670e3fe2b87e671ef0e2a56cd882c13a2548b9b51bc2a63"
+changelog = """The device menu open refusal for a blocked player (0.2.36): routing fix to PlayerRef::tell for device_right_click refusal; runtime device_open_refusal/ACCESS_DENIED + unit test; e2e MA0-MA6 (blocked click screen playing with access-denied lines 0->1, USER opens container 37 slots, menu-place/pickup differentials); 139 tests. Red 50826070958 (6 E0425 EXIT:101) + e2e reds 50836485761/50850852578; green 50927024630 (fmt/clippy EXIT:0, 139 passed, 0 warnings, package x2 identical 235,317 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST EXIT:1, 22 frames) + family run 50933283300 (SELFTEST=menu-open-access FAIL EXIT:1, 22 frames), all 44 frames read-open/deleted. Package sha256 31f8ecfaabc609968670e3fe2b87e671ef0e2a56cd882c13a2548b9b51bc2a63.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-21"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "84cacc88c12af199ea2dcc224e0840554b2760842325abee7dec2b4a8e0f898c"
+changelog = """Device access check on the menu: menu_cell_limit_for / menu_cell_pickup rules + menu_access_allowed, menu_slot_rules, menu_slot_pickup glue enforce BLOCKED/USER cell placement and take permissions; phases MA0-MA4 in game (blocked placement refused container empty carried flux_dust x16, USER placement lands container flux_dust x16 carried empty, blocked take refused cell 16 cursor empty, USER take allowed cell empty cursor 16). Red hosted 50683762495 (6x E0425 EXIT:101); intermediate attempts recorded (fmt 50686044963, unit 50687905442, e2e 50690009643/50709637955/50713483889/50717720403/50728033583/50737883865/50746124197/50753414350/50766684100); green 50785122561 (138 passed 0 failed, clippy 0 warnings, package x2 identical 234,369 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST FAIL EXIT:1); family 50798259332 (SELFTEST=menu-access FAIL EXIT:1, SHOT_GATE=PASS 1 frame read-open/deleted). Package sha256 84cacc88c12af199ea2dcc224e0840554b2760842325abee7dec2b4a8e0f898c."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "bf90ecc2e37413de0df50b4c0ffdfeabcb66b34d1e181105c33eb812a1094309"
+changelog = """Device menu surface: every device and controller declares one-slot block container with content menu type fluxnetworks:device_menu; DeviceMenuPart::menu_slot_rules governs cell (menu_cell_limit: mod items engine limit, others 0); block entity part lays out screen and right_click_block opens it via Player::open_menu; 137 tests, 0 warnings; hosted red 50634996961 (four E0425 menu_cell_limit), green 50667664286 SHOT_GATE=PASS frames=19 default e2e PASS EXIT:0 and SELFTEST=menu-surface 50672625190 EXIT:1. Package built twice byte-identical (233,010 B, sha256 bf90ecc2e37413de0df50b4c0ffdfeabcb66b34d1e181105c33eb812a1094309), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-20"
 game = "26.3"

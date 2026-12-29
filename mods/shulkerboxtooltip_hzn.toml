@@ -30,6 +30,54 @@ categories = ["utility", "storage"]
 tags = ["shulker", "tooltip", "preview", "inventory", "qol", "port"]
 
 [[versions]]
+version = "1.0.6"
+published = "2026-12-28"
+game = "26.4.1"
+file = "shulkerboxtooltip_hzn.hmod"
+sha256 = "c34bf72c2e7fb291491960ece79f95c2924c7a2ea099a6e92ebf889df1182b2b"
+changelog = "Rebuilt for Horizon Nightly 2026-12-28 (`0ee5716`). No behaviour, setting or translation change since 1.0.5."
+
+[[versions]]
+version = "1.0.5"
+published = "2026-12-28"
+game = "26.4.1"
+file = "shulkerboxtooltip_hzn.hmod"
+sha256 = "c932eff0c0ce4052e168c096f42e8810c55f56d95724a20654fc335e0c5e39a9"
+changelog = "Rebuilt for Horizon Nightly 2026-12-27 (`32847fd`). No behaviour, setting or translation change since 1.0.4."
+
+[[versions]]
+version = "1.0.4"
+published = "2026-12-27"
+game = "26.4.1"
+file = "shulkerboxtooltip_hzn.hmod"
+sha256 = "005674427a736fe5e7753773eda4ff2b8f36548f5847e4a722543386058270ef"
+changelog = "Rebuilt for Horizon Nightly 2026-12-27 (`050b304`). No behaviour, setting or translation change since 1.0.3."
+
+[[versions]]
+version = "1.0.3"
+published = "2026-12-24"
+game = "26.4.1"
+file = "shulkerboxtooltip_hzn.hmod"
+sha256 = "380bf7ebcfbc21f890716529484c20a47a0717d640927d888dfe8a592a04a9dc"
+changelog = "Rebuilt for Horizon Nightly 2026-12-23 (`4d72ee1`). No behaviour, setting or translation change since 1.0.2."
+
+[[versions]]
+version = "1.0.2"
+published = "2026-12-21"
+game = "26.3"
+file = "shulkerboxtooltip_hzn.hmod"
+sha256 = "84c753f58f83d70acf133a03552d22b27af7fdd4669964b6a7940d1d8f334f35"
+changelog = "Fixes the settings screen identifier to match the package id, so F8 opens the screen and settings are saved under the correct id. Rebuilt for Horizon Nightly 2026-12-20 (`c666da0`)."
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-20"
+game = "26.3"
+file = "shulkerboxtooltip_hzn.hmod"
+sha256 = "99993da2e9c26e2c2ec587a5b430d8d32fbc7fb951ecf316a800270df0d0e247"
+changelog = "Rebuilt for Horizon Nightly 2026-12-20 (`c666da0`). No behaviour, setting or translation change since 1.0.0."
+
+[[versions]]
 version = "1.0.0"
 published = "2026-12-14"
 game = "26.3"
