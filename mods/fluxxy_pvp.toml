@@ -32,6 +32,45 @@ categories = ["utility"]
 tags = ["pvp", "hud", "fire", "hunger", "saturation", "elytra", "armor", "counter"]
 
 [[versions]]
+version = "1.0.7"
+published = "2026-12-25"
+game = "26.4.1"
+file = "fluxxy_pvp-1.0.7.hmod"
+sha256 = "c455965bf6b47d7d3036fceb4ec38eb1f00d3b266876aca81f2506f81960cc3d"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIoESEglz44wS6j1zvjEE3DXGCEh/EOjLIrzs3DcMXMWYWXu62WPltLYaCHOXthjVOLa+XopHc8TJ/PrQW/q04AE=
+trusted comment: timestamp:1798225290	file:fluxxy_pvp-1.0.7.hmod	hashed
+oG1eXF+FsJZLgtNaMjV/9BRayzZBomYkY5uvjN05m65svZA8N6Z9FVUjvz8rmcB3S3Xm9pliXkXrPepU6Q+bAg=="""
+changelog = "Rebuilt for Horizon's 2026-12-25 (0342a42bd8279d6d5ba4b06ef6f3271b797f5667). No other change."
+
+[[versions]]
+version = "1.0.5"
+published = "2026-12-23"
+game = "26.4.1"
+file = "fluxxy_pvp-1.0.5.hmod"
+sha256 = "3dcc8dbe6887e54f6641d432719bea21016529f0d9ec49fd2909087e562becaf"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIgrZKmCMaBdnmXKeCvT9tOcDqa6atBEMB2V1S7E37m5ctxkwAdcAa5RWvfdhiK21gvMlQ2ZzsXDVbvI/bF5dvQc=
+trusted comment: timestamp:1798068590	file:fluxxy_pvp-1.0.5.hmod	hashed
+SFzpvl4zpB55FOpV1LaPOfEnYpkjVBgshfMYMM0NkbHDWYRub+Idf+e2EKlzFCnqksBx5ZYpUcIZT+ug9gqpAA=="""
+changelog = "Rebuilt for Horizon's 2026-12-23 (fe2aeab55844548807f4d4569ef6d4eae54906b1). No other change."
+
+[[versions]]
+version = "1.0.4"
+published = "2026-12-23"
+game = "26.3"
+file = "fluxxy_pvp-1.0.4.hmod"
+sha256 = "439b00f4d2f48cd08af81e3971dbbbc97a6241206d503b610f3d3a538f3aa5f3"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIqDmwfCLSBq7vd8f8Fwsc11me6esHieaSgG5nYyBTA+xfe5Ftpby7LzeLW4oHx73xucMWg+EAUOekj8T0tPlhQ4=
+trusted comment: timestamp:1798017198	file:fluxxy_pvp-1.0.4.hmod	hashed
+zFWjDgzXMZfcaC3f3EX/JxTFkjIaKUkgxw2E7CsUx7f3ir7VdjO10jIGJNRL+koo5DLOHEUM5zruFNQozx/5Cg=="""
+changelog = "Rebuilt for Horizon's 2026-12-20 Nightly (c666da0). No other change."
+
+[[versions]]
 version = "1.0.3"
 published = "2026-12-14"
 game = "26.3"

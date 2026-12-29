@@ -23,6 +23,23 @@ categories = ["equipment", "storage"]
 tags = ["port", "inventory", "storage", "tools"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-24"
+game = "26.4.1"
+file = "toolbelt.hmod"
+sha256 = "f79df2af2ced34634fc0f8a949dd2271c972133643eb6a8ed94efc95fc0dcf76"
+changelog = """Re-cut to Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 (mixins 4b21053b491513f3991272cca1898e39889de06c unchanged, game 26.4.1, launcher 0.2.123), package 82,155 B sha256 f79df2af2ced34634fc0f8a949dd2271c972133643eb6a8ed94efc95fc0dcf76. All 570 used surface entries keep the same hash at the new pin; no behaviour code changed. Hosted green run 51653445173 (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04): fmt EXIT:0, 47 unit tests passed / 0 failed EXIT:0, clippy EXIT:0 (0 warnings), package build x2 byte-identical, check EXIT:0 (native-1/ee172b7/4b21053b for 26.4.1), fits EXIT:0 (ee172b7 made for), native-build EXIT:0, prepare EXIT:0 on 26.4.1 resources. In-game default e2e PASS + EXIT:0 on the recut bytes: belt storage, refusals, both click paths, menu, swap key, radial wheel, dyed belt, both crafting recipes, anvil chain 2 to 9, tooltip, server config, and the no-package control leg. Inverted SELFTEST FAIL + EXIT:1 (the nocircles check is alive). SHOT_GATE=PASS frames=16: all 16 frames read-opened against their parsed assertions, per-frame verdicts and sha256 hashes recorded in ports/_shared/evidence/toolbelt-topup15/shots-verdicts-51653445173.txt, PNGs deleted locally. Wearing re-gate at ee172b7 (evidence-only): wearing blocked(no worn-belt equip/client-readback surface at ee172b7), worn tick/renderer and showBeltOnPlayers/beltItemScale blocked(no worn-belt source), radial-from-worn blocked(no client worn-belt readback), pointer warp blocked(mod_screen_pointer_warp), hopper composition blocked(vanilla hopper does not compose into ITEM_ITEMS handler), sewing-kit upgrades blocked(sewingkit not in registry). The ee172b7 surface adds no slot registrar, mod-slot equip path or client/ctl worn readback."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-23"
+game = "26.3"
+file = "toolbelt.hmod"
+sha256 = "14ccb7cecea18e0a8f0443b5f601735f6741fe16a403cb1e1166e6983d2707c8"
+changelog = """Creative-tab lane readback at c666da0: edit_creative_mode_tab_contents hook appends belt and pouch to minecraft:tools_and_utilities (upstream ToolBelt.java:145-152) and with server config creativeTabProbe=lane exercises InsertBefore/InsertAfter/Remove; /toolbelt creativetabs parses creative_tabs(), built_creative_tabs(), tabs_showing(belt), both tools-tab tails with indexes, the removed probe stack and the search list; runtime CreativeTabProbe/parse/label/tail_of added with two unit tests; SELFTEST=creativetab inversion run 51370159597 FAIL EXIT:1. Delivered hosted runs 51363455629 and rebuild 51379694160 (GitHub ubuntu-24.04): 47 tests, fmt/clippy EXIT:0, package built twice byte-identical 82,145 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, 16 frames read-open/deleted with per-frame verdicts recorded in shots-verdicts-51379694160.txt, SHOT_GATE=PASS. Package sha256 14ccb7cecea18e0a8f0443b5f601735f6741fe16a403cb1e1166e6983d2707c8.
+"""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-15"
 game = "26.3"

@@ -35,6 +35,54 @@ categories = ["utility"]
 tags = ["boat", "hand", "item", "rendering", "map", "port"]
 
 [[versions]]
+version = "1.0.6"
+published = "2026-12-28"
+game = "26.4.1"
+file = "boatiview.hmod"
+sha256 = "efc11ab8cc3fde792cc4822c15f11e9bd03b8b76af672253047c81663bd6fd00"
+changelog = "Rebuilt for Horizon Nightly 2026-12-28 (`0ee5716`). No behaviour, setting or translation change since 1.0.5."
+
+[[versions]]
+version = "1.0.5"
+published = "2026-12-28"
+game = "26.4.1"
+file = "boatiview.hmod"
+sha256 = "4cb719a1a5dee14b94de8866c670730fd2048b387e53f7205ef6f64d160285d2"
+changelog = "Rebuilt for Horizon Nightly 2026-12-27 (`32847fd`). No behaviour, setting or translation change since 1.0.4."
+
+[[versions]]
+version = "1.0.4"
+published = "2026-12-27"
+game = "26.4.1"
+file = "boatiview.hmod"
+sha256 = "ba3c7463586ba0e2e418f13de34d4f51c75a18956946e9219ef0f2c33a50334f"
+changelog = "Rebuilt for Horizon Nightly 2026-12-27 (`050b304`). No behaviour, setting or translation change since 1.0.3."
+
+[[versions]]
+version = "1.0.3"
+published = "2026-12-24"
+game = "26.4.1"
+file = "boatiview-1.0.3.hmod"
+sha256 = "47c455d7c603f4fb7d2caede82e34dbe63ee2499f7f1eff52286cb41c0ecbb8b"
+changelog = "Rebuilt for Horizon Nightly 2026-12-23 (`4d72ee1`). No behaviour, setting or translation change since 1.0.2."
+
+[[versions]]
+version = "1.0.2"
+published = "2026-12-23"
+game = "26.3"
+file = "boatiview-1.0.2.hmod"
+sha256 = "7f0508d2e9a32a224da0e29568707b1fb1194feeee778abdbf22fdc0033834d2"
+changelog = "Added a complete Japanese translation and completed the Simplified Chinese one. No behaviour or setting change since 1.0.1. Built and tested in game on Horizon Nightly 2026-12-20 (`c666da0`); package 4,830,868 bytes."
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-20"
+game = "26.3"
+file = "boatiview.hmod"
+sha256 = "6a5964f867ce63d2e34023be9687fe502a112045db7b3ee21dff1c433396500f"
+changelog = "Rebuilt for Horizon Nightly 2026-12-20 (`c666da0`). No behaviour or setting change since 1.0.0."
+
+[[versions]]
 version = "1.0.0"
 published = "2026-12-15"
 game = "26.3"

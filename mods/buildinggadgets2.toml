@@ -31,6 +31,108 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-25"
+game = "26.4.1"
+file = "buildinggadgets2.hmod"
+sha256 = "14cc74d7f58d06efacde6955984299d5f852cd9a8b60e6e6f9da35ac0beb1241"
+changelog = """buildinggadgets2 0.2.29: the held-cell preview — while the building gadget is held, the client reads its own main-hand stack with components through the stamped local_equipment (MainHand), builds the same plan_anchored plan and energy cap the server's held click uses in client_tick_post, resolves a texture-less preview_cell model (white concrete, tintindex: 0 on all six faces) via standalone_models + model_baking_completed through RenderAssets::model, and draws ModelInstance green ghosts at AfterTranslucentBlocks in render_level_stage. Proved in game on the delivered bytes across the same --offscreen default e2e leg: the grid range-2 plan around the clicked stone shows 8 green ghost cubes with the building gadget holding stone (held frame: 45735 green pixels, 9 ghost regions — the 9th is a camera/chat split face, assertion is a floor of 8), 0 when an ordinary stone is held (stone frame: 0 green pixels, 0 ghost regions), and the inverted SELFTEST rejects all 43 phases (128 assertions, EXIT:1). Hosted green run 51697387783 (GitHub ubuntu-24.04, head cce37724): 149 tests, fmt/clippy EXIT:0 with 0 warnings, package built twice byte-identical 156,277 B sha256 14cc74d7f58d06efacde6955984299d5f852cd9a8b60e6e6f9da35ac0beb1241, CHECK/FITS EXIT:0 (ee172b7 made for), native build EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 7 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted. Red runs 51678975141/51681285433 (fmt), 51682853995/51683813327 (compile), 51684660311 (TDD red: 146 passed, 3 failed, EXIT:101). The block writes stay held (blocked: no-cancellable-placement), the other four gadgets have no preview yet, and the destination RenderBlock clause stays blocked(no-render-block-surface)."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-24"
+game = "26.4.1"
+file = "buildinggadgets2.hmod"
+sha256 = "898d973a3a56b87d25b7762565fcb592f5ad7dada3d820b48ce752699389e3a3"
+changelog = """buildinggadgets2 0.2.28: ee172b7 re-cut, Screen/ModContainer API adaptation and the flowing-fluid Exchange/Copy/Cut clause — state_liquid_fluid decodes vanilla water/lava source and flowing levels (workaround for the ee172b7 host fluid read returning None for flowing vanilla states), Exchange plans 1 cell with the existing source and 2 cells with a flowing neighbour, Copy/Cut water rigs 2->3, ScreenSlot removed (template slots), select_block waits three ticks for the sneak race, and redprint store/modes/manager phases stay green. Hosted green run 51632644580 (GitHub ubuntu-24.04, head 7b1a879): 145 tests, package 151,361 B sha256 898d973a3a56b87d25b7762565fcb592f5ad7dada3d820b48ce752699389e3a3, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 5 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-24"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "93a3666f664ca7e6e0dd52be79af11c0778642f1917529cc48184857634332a3"
+changelog = """buildinggadgets2 0.2.27: the redprint world store now uses upstream's stack-UUID key — a redprint stack carries its UUID in template_data, a second save of the same stack under a new name (or another stack under an existing name) is refused with upstream's "This name is already in use..." message, /buildinggadgets2 redprint list names only registered redprints, and redprint give <name> <targets> hands the stored 3-cell redprint to the dispatcher-resolved target player. Loading a given redprint onto a Cut/Paste gadget reads "cut 3 cells", while a removed name loads nothing even from a stack still carrying the cells; the paste/cut write stays held blocked(no-cancellable-placement). Hosted green run 51474650777 (GitHub ubuntu-24.04): 144 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 150,265 B sha256 93a3666f664ca7e6e0dd52be79af11c0778642f1917529cc48184857634332a3, CHECK/FITS EXIT:0, native build EXIT:0, default e2e PASS EXIT:0 (42 phases), inverted SELFTEST 42/42 phases rejected EXIT:1, 5 frames read-open/deleted, SHOT_GATE=PASS; red 51454948367."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-23"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "e36db6bf1bbff0979915e48da78000e5bdc62fae226d75a0212ac8a3831eb5f1"
+changelog = """buildinggadgets2 0.2.26: anchored-list replay for Copy/Cut — runtime copy_plan/cut_plan return the saved anchor list when non-empty (BaseMode.collect), else 0.2.25 centring, with 2 tests; support `anchor save` collects the Copy/Cut plan at the looked-at block into ANCHOR_LIST (upstream PacketAnchor collects only for building/exchange; port command stand-in covers all five gadgets, recorded deviation); e2e copy_anchor_list phase (PHASES=42). Hosted green run 51438755305 (GitHub ubuntu-24.04): 142 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 148,076 B sha256 e36db6bf1bbff0979915e48da78000e5bdc62fae226d75a0212ac8a3831eb5f1, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1 (120 assertions rejected), 5 frames read-open/deleted, SHOT_GATE=PASS; red 51435476468 (140 passed/2 failed).
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-23"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "2c2556080bf923f31f6e1e44f955c6dfaf1657a34559d0ce100ef5edea978a15"
+changelog = """buildinggadgets2 0.2.25: copy_plan/cut_plan now take the anchor and collect around plan_base(anchor, click); use_on_copy/use_on_cut read the anchor component; anchor save accepts the Copy/Paste and Cut/Paste gadgets (position + side, empty list); e2e gained copy_anchor/cut_anchor phases (PHASES=41). Red run 51410337190 (2 new anchor tests failed, 138 passed/2 failed); hosted green run 51427553800 (GitHub ubuntu-24.04): fmt/clippy EXIT:0 (0 warnings), 140 passed/0 failed, package built twice byte-identical 147,614 B sha256 2c2556080bf923f31f6e1e44f955c6dfaf1657a34559d0ce100ef5edea978a15, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1 (117 assertions), 5 frames read-open/deleted, SHOT_GATE=PASS.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-23"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "8f2a99876ae0f91c4dd50da9e4b4ebe216fa2462b99b7c6fc8554227de3defbc"
+changelog = """Anchor logic on the destruction and building gadgets at c666da0: the anchor component and plan_base rule now center plans; in game destruction plans 3 stones in the anchor's layer, moved click plans 2, anchor save + one extra stone makes the anchored click plan 4 (the anchor's layer, not the click's 2) and clear returns 2; building plans 4, moved rig 2, saved list 4 over the filled row, and 0 after clear; SELFTEST inverts every count across all 39 phases (114 assertions). c666da0 re-cut fixes (PlacementSource, ScreenSlot Option, ModContainer facing expectation removal). Red 51041956509; hosted green run 51397310175 (GitHub ubuntu-24.04): 138 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 147,312 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 5 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 8f2a99876ae0f91c4dd50da9e4b4ebe216fa2462b99b7c6fc8554227de3defbc.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "b719d9f3d8eb59eb190c90fddc3441da74cbe9e93feeb1233c37249d5eea6af1"
+changelog = """Exchange anchor (0.2.23): Anchor pos+cells, anchor_from_plan/anchored_cells/plan_base/exchange_plan_at, AnchorSave/AnchorClear parser + anchor save|clear, ANCHOR_REACH 32, buildinggadgets2:anchor component, aimed_block crosshair clip, exchange plan honours the anchor; 133 tests (+6, red 51022069392 127 passed/6 failed, fmt-only 51020614481, green 51027442516 GitHub, harness aim fail 51024177500; fmt/clippy/package x2 144,510 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1 37 phases/101 assertions, 5 frames read-open/deleted). Package sha256 b719d9f3d8eb59eb190c90fddc3441da74cbe9e93feeb1233c37249d5eea6af1. Deviation: anchor persists until anchor clear (upstream clears after a successful swap)."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "8d7480b034764e14d0f054e7d7598a36c06dfa835765c84a8223189d92db6261"
+changelog = """Exchange CONNECTED_AREA toggle (0.2.22): connected_cells BFS over the planned set from the clicked cell through face-adjacent planned cells (empty when the click is not planned, plan order kept), exchange_plan applies it after validity and before the energy cap, connected_area travels in buildinggadgets2:gadget_state with /buildinggadgets2 connectedarea on|off; 127 tests (+3, red 51007456439 124 passed/3 failed), green 51011799342 GitHub (fmt/clippy/package x2 141,113 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1 36 phases/99 assertions, 5 frames read-open/deleted). Package sha256 8d7480b034764e14d0f054e7d7598a36c06dfa835765c84a8223189d92db6261."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "f6382a09d305112608c81ced36f1421b3ff351d48283c997122b4e6b76198018"
+changelog = """Exchange fuzzy/compare + AFFECT_TILES + selection (0.2.21): runtime rules fuzzy off/on, affect_tiles block-entity destination, command toggles, non-exchangeable BE destination, replies name mode range/selection; 124 tests (+6, red 50984907936 118 passed/6 failed), green 51001172029 GitHub (fmt/clippy/package x2 139,661 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1 35 phases/97 assertions, 5 frames read-open/deleted; earlier template-manager flakes disclosed). Package sha256 f6382a09d305112608c81ced36f1421b3ff351d48283c997122b4e6b76198018.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "32f7fb6994e67e36c645575bd5c6fb0e91760512bc028d32e89c7b0f9a68cd9e"
+changelog = """Destination fluid rule + exchange block-entity refusal (0.2.20): valid_destination fluid clause and exchange refuses block entities (DestroyFacts.block_entity, exchange_valid, has_block_entity support read); 120 tests (+4); red 50956705922 (116 passed, 2 failed EXIT:101); green 50966079314 on Sengi (fmt/clippy EXIT:0, 120 passed, 0 warnings, package x2 identical 136,618 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST all 31 phases rejected EXIT:1, 5 frames read-open/deleted); fixed e2e water rig 50958026801. Package sha256 32f7fb6994e67e36c645575bd5c6fb0e91760512bc028d32e89c7b0f9a68cd9e.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-21"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "3e5fc63edfe3dd0f83acc61709c9142d9a98acdafa1ac2c43bb5ffef2454faed"
+changelog = """Gadget energy tooltip: runtime/support tooltip handling using ClientHost::modifiers + ClientModifiers::shift + TooltipEvent + Text::translate + ItemPart::tooltip; e2e tooltip phase with pixel classifier (hidden frame 1953 green pixels, shift-held frame 2502, stone control frame 0) and tools/tooltip_pixels.py; upstream %d-receives-String defect fixed. 4 new runtime tests (116 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50732216905 (112 passed 4 failed EXIT:101), iterations 50767687309 (fmt), 50771767694 (clippy), 50780017332 (e2e stone control), green 50785408685 (116 passed, BUILD_CMP=identical 135,298 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=5 read-open/deleted; inverted SELFTEST FAIL EXIT:1 all 29 phases rejected 86 assertions). Package sha256 3e5fc63edfe3dd0f83acc61709c9142d9a98acdafa1ac2c43bb5ffef2454faed.
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "0caa078315d2ba5450705906c42bb3f4c739df63cf00f3edf1682734252a52a9"
+changelog = """Per-gadget upstream FE buffers registered as horizon:item_energy capability and read by plans/status: exchange 500,000 FE at 100/cell, Cut/Paste 5,000,000 at 50, Copy/Paste 1,000,000 (Copy free), destruction 2,000,000 at 50; destination plan stores affordable prefix and names not enough energy when short; /buildinggadgets2 energy [n] works on all five clamped to each capacity. Red 50435431043 failed 109 passed 3 failed exactly new tests; green 50437564288 (groundbox): 112 tests, clippy 0 warnings, package x2 byte-identical 132,109 B sha256 0caa078315d2ba5450705906c42bb3f4c739df63cf00f3edf1682734252a52a9, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST 28/28 phases rejected (82 assertions) EXIT:1; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-17"
 game = "26.3"

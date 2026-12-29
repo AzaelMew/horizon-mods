@@ -31,6 +31,25 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-23"
+game = "26.3"
+file = "pocketstorage.hmod"
+sha256 = "e2f15f5663bb1e2eb63d3f2f875162863a95cdc1589c7c8094d4aeed64345c57"
+changelog = """Re-cut to the c666da0 campaign pin (mixins 4b21053b, launcher 0.2.114; game 26.3 unchanged) with no behaviour change; all earlier families re-proven at the new pin. Hosted green run 51343918609 (GitHub): 77 tests, fmt/clippy clean, package built twice byte-identical 82,586 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 8 frames read-open/deleted. Re-gate at c666da0 kept the recipe-book hooks blocked (engine firing sites are follow-up PRs) and opened the command-alias row (Command::alias). Package sha256 e2f15f5663bb1e2eb63d3f2f875162863a95cdc1589c7c8094d4aeed64345c57.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-18"
+game = "26.3"
+file = "pocketstorage.hmod"
+sha256 = "56ae11c67a4c8a8c1f0d04b3ee0d6f9ae74549276ac31232d55cae5eebfede6f"
+changelog = """Add the player-inventory drag remainder: drags crossing the player's own menu cells distribute exactly (unit cell 250->255, player cell 32, cursor 64->27), title 267 items; 7 read-open frames.
+
+Proven hosted in run 50285636994 at 7ec3f5b: 77 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=dragplayer EXIT:1. Package 82,328 B sha256 56ae11c67a4c8a8c1f0d04b3ee0d6f9ae74549276ac31232d55cae5eebfede6f."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"

@@ -34,6 +34,73 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-25"
+game = "26.4.1"
+file = "bigreactors.hmod"
+sha256 = "30fd9d67669f82834bde84677ad8b91c501cd971665b92aa1dc49ad02af125e5"
+changelog = """0.2.38 re-cuts the port to Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c (launcher 0.2.123, game 26.4.1) and lands the reprocessor's four remaining jar fluid rows. All five data/bigreactors/recipe/reprocessor/*.json recipes now run in game: cyanite_to_blutonium (2 cyanite ingots + 1000 mB water -> blutonium ingot), blutonium_to_ludicrite (2 blutonium ingots + 1000 mB cyanite fluid -> ludicrite ingot), ludicrite_to_ridiculite (2 ludicrite ingots + 1000 mB magentite fluid -> ridiculite ingot), ridiculite_to_inanite (2 ridiculite ingots + 1000 mB rossinite fluid -> inanite ingot) and rossinite_to_insanite (16 benitoite crystals + 2000 mB rossinite fluid -> insanite ingot), each 40 ticks at 25 FE/tick (1000 FE) with the 5000 mB tank capped and one fluid at a time. In-game phases T7-T10 prove the four fluid rows from the mod's own buckets with exact tank fill and drain, waste consumption, product id/count, progress reset and 1000 FE spend; SELFTEST=reproc-fluid inverts T7. Glue adapts to the ee172b7 SDK (11 block_capability_offer registrations, removed facing fields), and the runtime grows to 147 tests (182 total). Hosted green run 51670934523 (head 662c944, GitHub Actions): fmt EXIT:0, clippy EXIT:0 with 0 warnings, 182 unit tests passed, 0 failed (EXIT:0), package built twice byte-identical (416,285 B, sha256 30fd9d67669f82834bde84677ad8b91c501cd971665b92aa1dc49ad02af125e5), check EXIT:0, fits EXIT:0 for ee172b7/26.4.1, default in-game e2e PASS + EXIT:0 with all carried families proven, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 9 frames read-open against the parsed assertions, verdict recorded and PNGs deleted. Blocked rows at this pin: the reactor and energizer computer ports stay blocked(computer-peripheral-surface) (no computer/peripheral hook, capability, trait, handle, function or type in the ee172b7 SDK), and the fluidizer's four fluid mixing rows stay not ported (no fluid-container feed for its two fluid injectors). Package: 416,285 B, sha256 30fd9d67669f82834bde84677ad8b91c501cd971665b92aa1dc49ad02af125e5."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-24"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "3961e9f2d10ce694b244e00f3faeecbb95e480ba44298376d056e5c9bae65e9b"
+changelog = """bigreactors 0.2.37: c666da0 re-cut and computer-port re-gate — src/lib.rs adapts to the c666da0 SDK capability-provider contract (queried BlockSide, CapabilityOffer via offer_when_present, facing: None on the block container/energy declarations); three turbine rotor-shaft parent models carried (basic/rotorshaft_z_4c, reinforced/rotorshaft_z_4c, turbine/rotor_shaft_z_4c) because the c666da0 package builder refuses a missing model parent; src/runtime.rs byte-identical (146 runtime tests, 181 total); README synced; both computer ports re-gated blocked(computer-peripheral-surface) (no computer/peripheral surface in the SDK). Hosted green run 51446575625 (GitHub ubuntu-24.04): 181 tests, clippy 0 warnings, fmt clean, package twice byte-identical 415,248 B sha256 3961e9f2d10ce694b244e00f3faeecbb95e480ba44298376d056e5c9bae65e9b, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 9 frames read-open/deleted, SHOT_GATE=PASS; red 51427771067/51431733408/51434153617/51438713746."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-23"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "6e112eab5992fedf50abed9161448b48c4ff3792e17607c40508694050ca045b"
+changelog = """The ores generate (0.2.36): four ore worldgen families carried via worldgen/feature/ (configured features, placed features, biome modifiers); jar bigreactors:oregen_* modifier types rewritten to neoforge:add_features (underground_ores), c:end_stones/c:netherracks -> block_match end_stone/netherrack, three-anchor height absolute; in game overworld chunk 27 yellorite + 14 deepslate, nether 21 benitoite, end 68 anglesite, placed blob 6 blocks, SELFTEST=worldgen FAIL EXIT:1; 181 tests, red 51022204804 (flaky machine e2e), green 51030368374 GitHub; fmt/clippy/package x2 412,596 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 9 frames read-open/deleted. Package sha256 6e112eab5992fedf50abed9161448b48c4ff3792e17607c40508694050ca045b."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "10732640496e5b6d84a7f425ef1ec4ed9ef0a3b38879ab12e76d50912ffb161e"
+changelog = """Anglesite/benitoite ores (0.2.35): anglesite_ore + benitoite_ore blocks, models, animated textures, loot alternatives silk_touch->block else crystal with fortune ore_drops, needs_iron_tool/mineable_pickaxe tags, creative tab; in-game read back both + stone control, stone drops cobblestone no crystal, anglesite->anglesite_crystal 1, benitoite->benitoite_crystal 1; 181 tests; red 50950104113 (harness e2e FAIL EXIT:1); green 50963996598 Sengi (fmt/clippy EXIT:0, 181 passed, 0 warnings, package x2 identical 408,299 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=ores2 FAIL EXIT:1, 6 frames read-open/deleted). Package sha256 10732640496e5b6d84a7f425ef1ec4ed9ef0a3b38879ab12e76d50912ffb161e.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-22"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "802821a13862f832369242a0f859156ec49463b39d30ba29b53c46b0b94e9e90"
+changelog = """The yellorite ore blocks (0.2.34): yellorite_ore + deepslate_yellorite_ore carried (10 ore assets, blockstates/models/animated textures, block declarations, loot tables silk->block else raw_yellorium + ore_drops + explosion_decay, cooking recipes, pickaxe + needs_iron_tool tags); e2e phase AC verifies read-back, drops raw_yellorium 1 each with iron pickaxe, stone control cobblestone only (26.3 loot corrected); 181 tests; SELFTEST=ore inversion. Red 50925692731 (e2e FAIL give yellorite_ore); green 50933953922 (181 passed, 0 warnings, package x2 identical 399,825 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=ore FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 802821a13862f832369242a0f859156ec49463b39d30ba29b53c46b0b94e9e90.
+"""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "6a3716cdc7f1d300daec2547c17b614c23357983f95aae719301a6e5db995bdd"
+changelog = """The mod's own fluid blocks and bucket items: ten world fluids (nine <name>_fluid blockstates + steam) and ten buckets carried; fluid_of_bucket rule and 181-test ladder. In game run 50859580562: fluids family asserted in game, default e2e PASS EXIT:0, inverted SELFTEST=fluids FAIL EXIT:1, 4 frames read-open/deleted. Green hosted 50859580562: 181 tests, 0 clippy warnings, package x2 identical 391,660 B, CHECK/FITS EXIT:0, SHOT_GATE=PASS. Red 50738788996 (unit EXIT:101 fluid_of_bucket not found). Package sha256 6a3716cdc7f1d300daec2547c17b614c23357983f95aae719301a6e5db995bdd."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "bdffe4751beeec8954398f43ca69fa20a7dbece52a5629f02719af05c6fa2821"
+changelog = """Reactor fluid access ports: reinforced reactor fluid access port (ReactorPartType, fuel/waste fluid handling, fluid_access_ports/pull_fuel_fluid/emit_waste_fluid); README drift fixed and package re-cut; 177 tests, 0 warnings; hosted green 50714915103 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (port fuel pulled) and SELFTEST=accessport EXIT:1. Package built twice byte-identical (384,654 B, sha256 bdffe4751beeec8954398f43ca69fa20a7dbece52a5629f02719af05c6fa2821), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-19"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "98e3e37ea09f32f5518d7344565baa1ab7c2eb0c54c2bf60272968240e83ef43"
+changelog = """Reactor creative water generator: reinforced_reactorcreativewatergenerator carried with jar blockstate/models/texture, block declaration hardness 6.0, item definition, loot, English name, creative tab and pickaxe tag (no recipe jar has none); while reactor on each one adds 1,000 mB water/tick to master coolant tank capped by shared water/steam capacity after simulation; passive-mode fill recorded deviation; 172 tests. In game default PASS + EXIT:0 phases A-Z, inverted SELFTEST=creativewater EXIT:1 naming coolant sensor drove wire power 15. Red 50449797621 16 compile errors naming missing API EXIT:101; green 50465608847: 172 passed, clippy 0 warnings, package x2 byte-identical 378,174 B sha256 98e3e37ea09f32f5518d7344565baa1ab7c2eb0c54c2bf60272968240e83ef43, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-17"
 game = "26.3"

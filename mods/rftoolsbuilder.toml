@@ -43,6 +43,65 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-25"
+game = "26.4.1"
+file = "rftoolsbuilder.hmod"
+sha256 = "d2315173642de6f170703af439dd8c3548561a5811efb2631862fc6328c27cc8"
+changelog = """Mover card-derived grab volume at ee172b7 (0.2.39): re-cut to Horizon ee172b7 + mixins 4b21053b, game 26.4.1 (ScreenSlot removed -> Screen::slots is Vec<Option<[f32; 2]>>, needless ..Default::default() struct updates removed). New pure rules entity_box_intersects (strict AABB overlap on all three axes) and grab_in_aabb (uuids whose box overlaps the vehicle card's own cells-derived AABB; empty vehicle grabs nothing), wired into mover_tick with EntityRef::uuid (API 373, mints/resolves stable ids for freshly summoned mobs instead of known_uuid returning None) plus EntityRef::bounding_box and a once-per-move frozen grabbed-id map. Unit tests 184 -> 190. In-game e2e: 2-cell vehicle card mover, NoAI cow straddling the card AABB's east edge (x=MX+1.0) vs one outside at x=MX-0.5 (inside the old fixed 3x3); /rftoolsbuilder move sends exactly the straddling cow to the destination (destination 1 / source 1) and leaves the outside cow at the source; second move refused with no vehicle card and destination unchanged; infusion move 750 FE at infusion 0.5 with its cow arriving; hilight pixel ratio 18/27 after the 200-tick chat fade wait. Hosted green run 51692499406 (GitHub ubuntu-24.04, ROUTE_DECISION backend=github kind=full): fmt/clippy EXIT:0 (0 warnings), 190 tests passed, package built twice byte-identical 227,385 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=1 FAIL EXIT:1, 18 frames read-open/verdict recorded/PNGs deleted, SHOT_GATE=PASS. Package sha256 d2315173642de6f170703af439dd8c3548561a5811efb2631862fc6328c27cc8."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-23"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "89f906d58d98267ff88d851ababc4d1c2095e833a84aebce874d64ce30292a2f"
+changelog = """MapColor id-to-RGB readout at c666da0: carries the jar's ShapeBlockInfo.getColor rule over BlockStates::map_color_rgba (base shade 2; palette, lava/nether-brick/support constants, per-block MapColor, x1.2->0.825 clamp, pure red 0xD20000) with a new /rftoolsbuilder rgb <state> readout, and the projector draws ghost/scan cells as flat MapColor planes by default (models only under renderBlockModels). In game grass reads map colour 1 rgba 7fb238ff, stone 11 707070ff, redstone_block 4 ff0000ff tint d20000; red ghost planes counted 49665 red pixels collapsing to 0 under rendermodelson. c666da0 re-cut fixes (ScreenSlot Option, removed unfulfilled needless_update expectations; harness load-only rftoolsbase shim declaring machine_frame). Red 51345701348; hosted green run 51393233839 (GitHub ubuntu-24.04): 184 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 222,032 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=rgb EXIT:1, 17 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 89f906d58d98267ff88d851ababc4d1c2095e833a84aebce874d64ce30292a2f.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-22"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "b4de60b885074bac6948fde3cc905c42af2bf22297009a74a78865e596fd7b9d"
+changelog = """Chamber entity mode and isMovable (0.2.36): parse_entity_mode, chamber_cell_support, chamber_entity_move; entity mode off keeps cow (source 1/dest 0, 9 acted), on moves it (source 0/dest 1); unmovable machine refuses with source 25->25, dest 27->27, FE 76402 unchanged; 175 tests (+2); red 50791159294 (17 errors EXIT:101), fmt red 50795044566, clippy red 50798300566, e2e rig red 50811095772; green 50939711489 (fmt/clippy EXIT:0, 175 passed, 0 warnings, package x2 identical 213,326 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 13 frames read-open/deleted); family counterfactual 50951635318 SELFTEST=chamberentity FAIL EXIT:1. Package sha256 b4de60b885074bac6948fde3cc905c42af2bf22297009a74a78865e596fd7b9d.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-21"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "f8530fb947c74af7d806a8d646d69754ea5148f3caafd8e4f1d519565c682cca"
+changelog = """Space chamber Collect and Back modes (MODE_COLLECT/MODE_BACK): Collect stores state strings + block-entity compounds in the controller's saved compound and clears source; Back writes them back once; 173 tests, 0 warnings; hosted red 50715983232 (E0609 x21, E0599), green 50720359613 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (chamber back nothing collected 27 cells 0 restored; collect 27 stored; collect cleared to air 27/27; back 27 restored; 26 of 26 stone cells; Builder at -14 101 -23 energy 5000/1000000) and SELFTEST=chamberback EXIT:1 (50731048771). Package built twice byte-identical (210,645 B, sha256 f8530fb947c74af7d806a8d646d69754ea5148f3caafd8e4f1d519565c682cca), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "cc523ea9dd649c5fa9672b6bda0d2e5f48a3bd3b7c48d8ee703603b2f6c4e103"
+changelog = """Space chamber infusion factor: ChamberStatus.infused from saved infusible level, chamber_cost and 27-cell pass pricing, infusion readout; 171 tests, 0 warnings; hosted run 50547437841 SHOT_GATE=PASS frames=26 across two runs, default e2e PASS EXIT:0 and SELFTEST=chamberinfusion run 50551095118 EXIT:1 (infused spent 11799 FE vs plain 13500). Package built twice byte-identical (208,375 B, sha256 cc523ea9dd649c5fa9672b6bda0d2e5f48a3bd3b7c48d8ee703603b2f6c4e103), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-19"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "e6978f2bde80f82ab59c6a03b7833f7750e290ba1cc4ae4c4b358849c41f56c0"
+changelog = """Mover controller infused level: controller_line 3-arg infused fee from saved infusable level, move_between fee/readout and mover_status infusion readout; 169 tests, 0 warnings; hosted run 50534413306 default e2e PASS EXIT:0 (infusion move 4 ticks, 750 FE vs plain 1000, controller 100000->99250) and SELFTEST=moverinfusion run 50537464868 EXIT:1. Package built twice byte-identical (208,120 B, sha256 e6978f2bde80f82ab59c6a03b7833f7750e290ba1cc4ae4c4b358849c41f56c0), check/fits EXIT:0; 26 frames read-open and deleted."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-19"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "3264cf1c43946ca920b2e091782f217c30421c6c2a309fcbab4919aa2e7030a2"
+changelog = """Shield projector own infused level: ShieldStatus.infused and infusion factor on shieldstatus; support shield_spike(infused, mode), shield_tick reads saved level via infused_of; e2e phase SELFTEST=shieldinfusion; 168 tests. In game infusion 0.5 renders 1 hits x 6.2, 125/200000 FE, cow 3.75 vs plain 1 hits x 5.0, 0/200000 FE, cow 5.0; spent on two spikes infused 1750 FE vs plain 2000 FE; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming infused shield spent 1750 FE expected plain 2000. Red 50479984010 E0560 ShieldStatus.infused and E0425 shield_spike EXIT:101; green 50488541433: 168 passed, clippy 0 warnings, package x2 byte-identical 207,612 B sha256 3264cf1c43946ca920b2e091782f217c30421c6c2a309fcbab4919aa2e7030a2, check/fits EXIT:0; 26 frames read-open."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-14"
 game = "26.3"
