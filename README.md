@@ -61,7 +61,7 @@ packages ([#1289](../../issues/1289)).
 **Game version.** Build and submit new versions for Minecraft **26.4.1** (`game = "26.4.1"` in the version record and, for
 a native mod, in `[native]` of `horizon-mod.toml`). Versions already listed for 26.3 stay listed for 26.4.1 players, and
 published files never change, so don't edit their records. For a 26.4.1 player the game offers a 26.3 version as a
-previous-game candidate (`crates/horizon-mod-package/src/index.rs:251-268`): a wasm mod is used when its API matches, and
+previous-game candidate (`PREVIOUS_GAMES` in `crates/horizon-mod-package/src/index.rs`): a wasm mod is used when its API matches, and
 a native mod only when it still fits the 26.4.1 SDK. A native mod that doesn't fit needs a new version built against
 the 26.4.1 SDK.
 
