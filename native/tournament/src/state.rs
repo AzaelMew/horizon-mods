@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::game::{Game, Out, Role};
 use crate::store;
-use crate::vault::{Place, SavedSlots, Vault};
+use crate::vault::{Place, Saved, SavedSlots, Vault};
 
 /// How far from the stand somebody still counts as being there.
 pub const STAND: f64 = 64.0;
@@ -125,6 +125,10 @@ pub enum Job {
     /// They tossed this.
     Give(ItemStack),
     Go(Place),
+    /// Home, tried until this tick.
+    Home(Place, u64),
+    /// Their things are back, but the vault couldn't note it.
+    Record(Saved),
     /// Their inventory becomes the kit.
     SetKit,
 }
@@ -143,6 +147,8 @@ pub struct State {
     pub game: Game,
     pub outbox: Vec<Out>,
     pub jobs: Vec<(u128, Job)>,
+    /// Being handed a tossed stack back: what doesn't fit isn't returned again.
+    pub giving: HashSet<u128>,
     pub inside: HashMap<u128, Inside>,
     /// Left the server while inside: what a combat log makes them drop isn't theirs.
     pub away: HashSet<u128>,
@@ -161,6 +167,7 @@ impl State {
             game: Game::default(),
             outbox: Vec::new(),
             jobs: Vec::new(),
+            giving: HashSet::new(),
             inside: HashMap::new(),
             away: HashSet::new(),
             watching: HashMap::new(),

@@ -84,7 +84,11 @@ impl Vault {
         if matches!(self.load(uuid)?, Some(old) if !old.returned) {
             return Err("their own things are still saved from before".into());
         }
-        store::write_json(&self.path(uuid), saved)
+        let path = self.path(uuid);
+        store::write_json(&path, saved).inspect_err(|_| {
+            // They keep their things: a file that did get there must not hold up the next match.
+            let _ = std::fs::remove_file(&path);
+        })
     }
 
     pub fn returned(&self, uuid: u128, mut saved: Saved) -> Result<(), String> {
@@ -115,7 +119,12 @@ impl Vault {
     pub fn set_aside(&self, uuid: u128, slots: &SavedSlots) -> Result<(), String> {
         let path = self.path(uuid).with_extension("unreadable.json");
         let mut all: SavedSlots = store::read_json(&path)?.unwrap_or_default();
-        all.extend(slots.iter().cloned());
+        // A return that is tried again brings the same ones.
+        let new: SavedSlots = slots.iter().filter(|s| !all.contains(s)).cloned().collect();
+        if new.is_empty() {
+            return Ok(());
+        }
+        all.extend(new);
         store::write_json(&path, &all)
     }
 }
@@ -185,6 +194,16 @@ mod tests {
         assert_eq!(again.slots, things("a").slots);
         assert_eq!(vault.joined(1, false).unwrap(), None);
         assert!(!vault.has(1), "no longer needed");
+    }
+
+    #[test]
+    fn unreadable_stacks_are_noted_once_however_often_the_return_is_tried() {
+        let (_dir, vault) = vault("aside");
+        let slots: SavedSlots = vec![(3, "gone".into())];
+        vault.set_aside(1, &slots).unwrap();
+        vault.set_aside(1, &slots).unwrap();
+        let path = vault.path(1).with_extension("unreadable.json");
+        assert_eq!(store::read_json::<SavedSlots>(&path), Ok(Some(slots)));
     }
 
     #[test]

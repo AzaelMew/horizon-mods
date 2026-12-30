@@ -423,7 +423,11 @@ impl Hooks for Mod {
         if matches!(role, Some(Role::Frozen | Role::Fighting))
             && let Some(stack) = event.item.stack(host)
         {
-            with(|s| s.jobs.push((uuid, Job::Give(stack))));
+            with(|s| {
+                if !s.giving.contains(&uuid) {
+                    s.jobs.push((uuid, Job::Give(stack)));
+                }
+            });
         }
         cancel(role.is_some() || away)
     }

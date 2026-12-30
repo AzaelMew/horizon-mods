@@ -14,6 +14,8 @@ const PERSISTED: &str = "PlayerPersisted";
 const MARKER: &str = "tournament_kit";
 /// Ticks a teleport into another level may take.
 const TRAVEL: u64 = 40;
+/// Ticks a refused trip home is tried again for.
+const HOMEWARD: u64 = 200;
 
 type Slots = Vec<Option<ItemStack>>;
 
@@ -330,7 +332,9 @@ fn run(host: &mut dyn ServerHost, player: PlayerRef, job: &Job) -> Ran {
     let uuid = player.uuid();
     if let Job::Give(stack) = job {
         // A full inventory drops the stack again: then it is gone.
+        with(|s| s.giving.insert(uuid));
         let _ = player.give_stack(host, stack.clone());
+        with(|s| s.giving.remove(&uuid));
         return Ran::Done;
     }
     if !is_alive(host, player) {
@@ -339,6 +343,25 @@ fn run(host: &mut dyn ServerHost, player: PlayerRef, job: &Job) -> Ran {
     let inside = with(|s| s.is_inside(uuid)) == Some(true);
     match job {
         Job::Give(_) => {}
+        Job::Home(place, until) => {
+            if !go(host, player, place) {
+                if with(|s| s.game.now() < *until) == Some(true) {
+                    return Ran::Later(None);
+                }
+                report(host, player, "couldn't take you home", &place.dimension);
+            }
+        }
+        Job::Record(saved) => {
+            let Some(vault) = with(|s| s.vault.clone()) else {
+                return Ran::Done;
+            };
+            if let Err(e) = vault.returned(uuid, saved.clone()) {
+                if with(|s| s.game.now().is_multiple_of(200)) == Some(true) {
+                    eprintln!("[tournament] {uuid:032x}: return not noted yet: {e}");
+                }
+                return Ran::Later(None);
+            }
+        }
         Job::SetKit => {
             let line = match set_kit(host, player) {
                 Ok(count) => format!("&aYour inventory is the kit now ({count} stacks)."),
@@ -419,7 +442,7 @@ fn run(host: &mut dyn ServerHost, player: PlayerRef, job: &Job) -> Ran {
             }
             with(|s| {
                 s.inside.remove(&uuid);
-                s.game.free(uuid);
+                s.game.release(uuid);
             });
         }
     }
@@ -521,11 +544,16 @@ fn restore(
         player.set_experience_points(host, points.clamp(0, (needed - 1).max(0)));
     }
     let home = saved.place.clone();
-    if let Err(e) = vault.returned(uuid, saved) {
-        eprintln!("[tournament] {e}");
+    // Both are tried again on their own: the things are back, so this must not run twice.
+    if let Err(e) = vault.returned(uuid, saved.clone()) {
+        eprintln!("[tournament] {uuid:032x}: return not noted yet: {e}");
+        with(|s| s.jobs.push((uuid, Job::Record(saved))));
     }
     if !go(host, player, &home) {
-        report(host, player, "couldn't take you home", &home.dimension);
+        with(|s| {
+            let until = s.game.now() + HOMEWARD;
+            s.jobs.push((uuid, Job::Home(home, until)));
+        });
     }
     Ok(())
 }

@@ -13,9 +13,9 @@ pub fn write_json<T: serde::Serialize>(path: &Path, value: &T) -> Result<(), Str
         file.write_all(&serde_json::to_vec_pretty(value)?)?;
         file.sync_all()?;
         fs::rename(&temp, path)?;
-        if let Ok(dir) = File::open(dir) {
-            let _ = dir.sync_all();
-        }
+        // Elsewhere a folder can't be synced.
+        #[cfg(unix)]
+        File::open(dir)?.sync_all()?;
         Ok(())
     };
     write().map_err(|e| format!("{}: {e}", path.display()))

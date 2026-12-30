@@ -279,6 +279,13 @@ impl Game {
         self.cooling.remove(&uuid);
     }
 
+    /// Lets go of a player whose own things are back, unless a later match has called them.
+    pub fn release(&mut self, uuid: u128) {
+        if self.role(uuid) == Some(Role::Done) {
+            self.free(uuid);
+        }
+    }
+
     /// Keeps a player's hands off the world until [`Game::free`] (a join with items to restore).
     pub fn hold(&mut self, uuid: u128) {
         self.held.insert(uuid, Role::Done);
@@ -582,6 +589,17 @@ mod tests {
             out.extend(step);
         }
         assert!(out.contains(&Out::Bar(1, "&6Champion!".into())));
+    }
+
+    #[test]
+    fn a_late_release_leaves_the_role_of_the_next_match() {
+        let mut game = running(2);
+        let [a, _] = fight(&mut game);
+        game.release(a);
+        assert_eq!(game.role(a), Some(Role::Fighting));
+        game.cancel().unwrap();
+        game.release(a);
+        assert_eq!(game.role(a), None);
     }
 
     #[test]
