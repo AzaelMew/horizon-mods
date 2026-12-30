@@ -409,7 +409,10 @@ mod tests {
 
     #[test]
     fn a_prefix_goes_before_the_name_and_leaves_its_style_alone() {
-        // UUIDs of this test alone: the map is the process's.
+        // The map is the process's, and the tests that close a world clear it.
+        let _serial = super::super::STATE_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let (alex, kim) = (0x7a65_0001_u128, 0x7a65_0002_u128);
         with_tags(|t| t.teams.insert(alex, "Reds".into()));
         joining(alex, "TagAlex");
