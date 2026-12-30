@@ -220,7 +220,7 @@ pub const TOPICS: [Topic; 11] = [
             e(
                 "minecraft:golden_helmet",
                 "/team promote <player>",
-                &["Lets a member invite, kick and manage team homes."],
+                &["Lets a member invite, kick, set PvP and manage team homes."],
             ),
             e(
                 "minecraft:name_tag",

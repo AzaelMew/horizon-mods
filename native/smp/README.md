@@ -69,7 +69,7 @@ header and footer).
 | `/team promote <player>`, `/team demote <player>` | owner: makes a member an admin of the team, or a plain member again (offline ones too); the team is told |
 | `/team prefix on\|off` | owner: whether the members' names show `[Team]` before them in chat and the Tab list (on by default); the team is told |
 | `/team info [team]`, `/team list [page]` | the owner, admins and members of a team; every team, the biggest first, 10 a page |
-| `/team pvp on\|off` | owner: whether teammates' melee, arrow and trident hits hurt each other (off by default); applies at once, the team is told |
+| `/team pvp on\|off` | owner or an admin: whether teammates' melee, arrow and trident hits hurt each other (off by default); applies at once, the team is told |
 | `/team chat <message>`, `/tc`, `/tc <message>` | one message to your team; `/tc` switches your chat between your team and everyone |
 | `/team home [name]` (`/th [name]`), `/team homes`, `/team sethome <name>`, `/team delhome <name>` | the team's homes: go (warmup, cooldown and `/back` as `/home`), list (click one, "used of cap"), set one where you stand (any member), delete one (the owner any; a member those they set) |
 | `/teamspy` | `smp.teams.spy`: turns on or off reading every team's chat, shown `[TeamSpy] <team> name: message` (remembered) |
@@ -402,7 +402,7 @@ stay, `/team sethome` is refused for a new name until it is back under, and `/te
 needs `places` on, like `/home`.
 
 *Admins.* The owner makes members admins with `/team promote` and takes it back with `/team demote`. An admin invites,
-kicks plain members (not the owner or another admin), and moves or deletes any team home. Renaming, PvP, the prefix,
+kicks plain members (not the owner or another admin), switches PvP, and moves or deletes any team home. Renaming, the prefix,
 promoting, transferring and disbanding stay the owner's. An admin who leaves, is kicked or becomes the owner is no
 admin any more, and invitations they sent that wait for an answer lapse when they lose the role.
 
@@ -734,8 +734,8 @@ server is the owners' decision.
 
 ### 0.44.0
 
-- Teams: `/team promote` and `/team demote` make members admins, who invite, kick plain members and manage every team
-  home.
+- Teams: `/team promote` and `/team demote` make members admins, who invite, kick plain members, switch PvP and
+  manage every team home.
 - Teams: members' names show `[Team]` before them in chat and the Tab list. `/team prefix off` hides it for a team,
   `teams.prefixes: false` for the server. **On by default, existing teams included.**
 - Going back to an older version keeps the teams but drops their admins and prefix switches at its next save. No mod

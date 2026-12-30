@@ -3685,7 +3685,9 @@ fn pvp_denial(
         && teams.config.enabled
         && teams.friendly_fire_blocked(attacker, victim)
     {
-        return Some("Your team's PvP is off: its owner turns it on with /team pvp on.");
+        return Some(
+            "Your team's PvP is off: its owner or an admin turns it on with /team pvp on.",
+        );
     }
     None
 }

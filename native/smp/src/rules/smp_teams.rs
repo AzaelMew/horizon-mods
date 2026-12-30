@@ -1,6 +1,6 @@
 // Teams: `/team create <name>` founds one (free), whose owner invites players (`/team invite`, 60 s to
 // `/team accept`), and a player is in at most one. A team has one owner, admins the owner picks (`/team promote`:
-// they invite, remove plain members and manage every team home), any number of members (`max_members`, 0:
+// they invite, remove plain members, switch PvP and manage every team home), any number of members (`max_members`, 0:
 // no cap), a `pvp` flag (off by default: a player's melee hit on a teammate is cancelled) and named homes, each
 // remembering who set it; the team may hold `homes_per_member` times its members' number. Names are 3 to 16
 // letters, digits or `_`, unique among teams, and pass the nickname filter's word rules (`smp_nick::word_refused`).
@@ -1110,8 +1110,8 @@ impl Teams {
             }
             ("pvp", [setting @ ("on" | "off")]) => {
                 let Some(k) = mine.clone() else { return none() };
-                if !owns(self) {
-                    return owner_only();
+                if !manages(self) {
+                    return managers_only();
                 }
                 let on = *setting == "on";
                 let Some(team) = self.data.teams.get_mut(&k) else {
@@ -1309,6 +1309,11 @@ impl Teams {
                                 "/team kick ",
                                 "Remove a member.",
                             ),
+                            HelpRow::suggest(
+                                "/team pvp on|off",
+                                "/team pvp ",
+                                "Set friendly fire.",
+                            ),
                         ]);
                     }
                     if owns(self) {
@@ -1327,11 +1332,6 @@ impl Teams {
                                 "/team prefix on|off",
                                 "/team prefix ",
                                 "Show the team by your names.",
-                            ),
-                            HelpRow::suggest(
-                                "/team pvp on|off",
-                                "/team pvp ",
-                                "Set friendly fire.",
                             ),
                             HelpRow::suggest(
                                 "/team rename <name>",
@@ -1582,7 +1582,6 @@ mod tests {
             "team rename Blues",
             "team transfer Steve",
             "team disband",
-            "team pvp on",
             "team prefix off",
         ] {
             assert!(
@@ -1592,11 +1591,27 @@ mod tests {
         }
         let help = say(&mut t, STEVE, 3, "team help");
         assert!(help.contains("/team invite") && help.contains("/team leave"));
+        assert!(
+            help.contains("/team pvp") && !say(&mut t, KIM, 3, "team help").contains("/team pvp")
+        );
         assert!(!help.contains("/team promote") && !help.contains("/team disband"));
         assert!(say(&mut t, ALEX, 3, "team promote Steve").contains("an admin already"));
         assert!(say(&mut t, ALEX, 3, "team demote Kim").contains("no admin"));
         assert!(say(&mut t, ALEX, 3, "team promote Alex").contains("you own the team"));
         assert!(say(&mut t, ALEX, 3, "team promote Staff").contains("not in Reds"));
+    }
+
+    #[test]
+    fn an_admin_switches_pvp_and_a_plain_member_does_not() {
+        let mut t = reds_with_an_admin();
+        assert!(say(&mut t, KIM, 3, "team pvp on").contains("owner and admins"));
+        assert!(t.friendly_fire_blocked(ALEX, KIM));
+        let (out, _) = run(&mut t, STEVE, 3, "team pvp on");
+        assert!(told(&out, ALEX).contains("Steve turned PvP between members on"));
+        assert!(!t.friendly_fire_blocked(ALEX, KIM));
+        say(&mut t, ALEX, 4, "team demote Steve");
+        assert!(say(&mut t, STEVE, 4, "team pvp off").contains("owner and admins"));
+        assert!(!t.friendly_fire_blocked(ALEX, KIM));
     }
 
     #[test]
