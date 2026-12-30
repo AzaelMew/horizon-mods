@@ -544,16 +544,18 @@ fn restore(
         player.set_experience_points(host, points.clamp(0, (needed - 1).max(0)));
     }
     let home = saved.place.clone();
-    // Both are tried again on their own: the things are back, so this must not run twice.
-    if let Err(e) = vault.returned(uuid, saved.clone()) {
-        eprintln!("[tournament] {uuid:032x}: return not noted yet: {e}");
-        with(|s| s.jobs.push((uuid, Job::Record(saved))));
-    }
+    // Both are tried again on their own: the things are back, so this must not run twice. They go
+    // before what is queued: a match called meanwhile saves anew, and must find this one noted.
+    let noted = vault.returned(uuid, saved.clone());
     if !go(host, player, &home) {
         with(|s| {
             let until = s.game.now() + HOMEWARD;
-            s.jobs.push((uuid, Job::Home(home, until)));
+            s.jobs.insert(0, (uuid, Job::Home(home, until)));
         });
+    }
+    if let Err(e) = noted {
+        eprintln!("[tournament] {uuid:032x}: return not noted yet: {e}");
+        with(|s| s.jobs.insert(0, (uuid, Job::Record(saved))));
     }
     Ok(())
 }
