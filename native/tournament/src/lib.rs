@@ -68,9 +68,8 @@ fn invitation() -> Text {
     style.color = Some("green".into());
     style.bold = Some(true);
     style.click = Some(TextClick::RunCommand("/tournament join".into()));
-    messages::text("&6A PvP tournament is open! &7Your own items stay safe. ")
+    messages::text("&6A PvP tournament is open! ")
         .append(Text::literal("[Click to join]").with_style(style))
-        .append(messages::text("&7 or type &e/tournament join"))
 }
 
 #[mod_api::horizon_mod]

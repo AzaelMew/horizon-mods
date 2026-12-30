@@ -10,7 +10,7 @@ use crate::fighter;
 use crate::state::{Job, State, with};
 use crate::{messages, perm};
 
-const USAGES: [(&str, &str, &str); 14] = [
+const USAGES: [(&str, &str, &str); 15] = [
     (perm::PLAY, "tournament", ""),
     (perm::PLAY, "tournament join", "join the open tournament"),
     (
@@ -47,6 +47,11 @@ const USAGES: [(&str, &str, &str); 14] = [
         perm::ADMIN,
         "tournament setradius <blocks:integer>",
         "how far from the middle fighters may go",
+    ),
+    (
+        perm::ADMIN,
+        "tournament setminy <y:integer>",
+        "falling below this height loses the game",
     ),
     (perm::ADMIN, "tournament setup", "what is set up"),
 ];
@@ -188,6 +193,11 @@ fn answer(
             Ok(vec![format!(
                 "&aFighters stay within {radius} blocks of the middle."
             )])
+        }
+        "setminy" => {
+            let y = number("y")?;
+            state(|s| s.change_setup(|setup| setup.min_y = Some(y)))?;
+            Ok(vec![format!("&aA fighter who falls below y {y} loses.")])
         }
         "setup" => state(|s| Ok(s.setup.lines())),
         _ => Err("Unknown command.".into()),

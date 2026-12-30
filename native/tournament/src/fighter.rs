@@ -536,6 +536,18 @@ fn keep_in_place(host: &mut dyn ServerHost, player: PlayerRef) {
     let Ok(here) = place(host, uuid) else {
         return;
     };
+    let fell = with(|s| {
+        let fell = s.role(uuid) == Some(Role::Fighting) && s.setup.is_too_low(here.pos);
+        if fell {
+            let out = s.game.defeated(uuid);
+            s.outbox.extend(out);
+        }
+        fell
+    });
+    if fell == Some(true) {
+        revive(host, uuid);
+        return;
+    }
     let back = with(|s| {
         if s.game.now() < s.inside.get(&uuid)?.settled_at {
             return None;

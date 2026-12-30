@@ -16,11 +16,14 @@ Build an arena with two starting places and a stand to watch from. Then, once:
 `/tournament setup` shows what is set. Fighters stay within 40 blocks of the middle between the two starts;
 `/tournament setradius <blocks>` changes that.
 
+For sumo on a platform in the air, `/tournament setminy <y>`: a fighter who falls below that height loses the game at
+once. -64 is as good as none.
+
 Fighters can't place or break blocks, so leave blocks and buckets out of the kit.
 
 ## Running one
 
-`/tournament open`, wait for players to click the invitation, then `/tournament start`. 2 to 32 players can join. The
+`/tournament open`, wait for players to click the invitation, then `/tournament start`. 2 to 64 players can join. The
 bracket is drawn at random, and players without an opponent in the first round go straight to the next.
 
 Matches run one at a time. The two fighters are moved to the arena with the kit and stand still for a 5 second
@@ -39,7 +42,7 @@ limit: `/tournament win <player>` decides a match that doesn't end.
 | `/tournament spectate` | Go to the stand, and back |
 | `/tournament open`, `start`, `cancel` | Let players join, start with who has joined, end it without a winner |
 | `/tournament win <player>` | Decide the current match |
-| `/tournament setkit`, `setspawn <1 or 2>`, `setspectator`, `setradius <blocks>`, `setup` | Set the arena up |
+| `/tournament setkit`, `setspawn <1 or 2>`, `setspectator`, `setradius <blocks>`, `setminy <y>`, `setup` | Set the arena up |
 
 | Permission node | Default | Gates |
 |---|---|---|

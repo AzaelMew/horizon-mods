@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use crate::bracket::Bracket;
 
-pub const MAX_PLAYERS: usize = 32;
+pub const MAX_PLAYERS: usize = 64;
 const SECOND: u64 = 20;
 /// How long a called fighter has to be standing in the arena (they may be on the death screen).
 const GATHER: u64 = 30 * SECOND;

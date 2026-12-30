@@ -22,6 +22,9 @@ pub struct Setup {
     pub spectator: Option<Place>,
     /// How far from the middle of the spawns a fighter may go.
     pub radius: f64,
+    /// A fighter below this height has lost (sumo).
+    #[serde(default)]
+    pub min_y: Option<i32>,
 }
 
 impl Default for Setup {
@@ -31,6 +34,7 @@ impl Default for Setup {
             spawns: [None, None],
             spectator: None,
             radius: 40.0,
+            min_y: None,
         }
     }
 }
@@ -59,6 +63,9 @@ impl Setup {
                 [Some(a), _] if !self.in_arena(a.pos, 0.0) => {
                     Err("The spawns are further apart than /tournament setradius allows.".into())
                 }
+                [Some(a), Some(b)] if self.is_too_low(a.pos) || self.is_too_low(b.pos) => {
+                    Err("A spawn is below the height /tournament setminy allows.".into())
+                }
                 _ => Ok(()),
             };
         };
@@ -71,6 +78,11 @@ impl Setup {
         };
         let middle = [0, 1, 2].map(|i| (a.pos[i] + b.pos[i]) / 2.0);
         distance(pos, middle)
+    }
+
+    /// Whether a fighter there has fallen off.
+    pub fn is_too_low(&self, pos: [f64; 3]) -> bool {
+        self.min_y.is_some_and(|y| pos[1] < y.into())
     }
 
     pub fn in_arena(&self, pos: [f64; 3], slack: f64) -> bool {
@@ -91,6 +103,10 @@ impl Setup {
             show("Spawn 2", &self.spawns[1]),
             show("Stand", &self.spectator),
             format!("&7Radius: &f{} blocks", self.radius),
+            match self.min_y {
+                Some(y) => format!("&7Lowest height: &f{y}"),
+                None => "&7Lowest height: &fnone".into(),
+            },
         ]
     }
 }
@@ -237,6 +253,13 @@ mod tests {
         setup.radius = 10.0;
         assert!(setup.ready().is_err());
         setup.radius = 40.0;
+        setup.min_y = Some(65);
+        assert!(
+            setup.ready().is_err(),
+            "fighters would lose where they start"
+        );
+        setup.min_y = Some(64);
+        assert_eq!(setup.ready(), Ok(()));
         setup.spawns[1].as_mut().unwrap().dimension = "minecraft:the_end".into();
         assert!(setup.ready().is_err());
     }
