@@ -269,7 +269,7 @@ mod sell;
 #[path = "sign_input.rs"]
 mod sign_input;
 #[path = "teams_glue.rs"]
-mod teams;
+pub(crate) mod teams;
 #[path = "trading.rs"]
 mod trading;
 
@@ -7320,6 +7320,9 @@ pub(crate) fn tick(game: &mut Game<'_>) {
     }
     check_nicknames(game, smp, &dir);
     out.extend(teams::tick(game, smp, n.is_multiple_of(20), now));
+    if n.is_multiple_of(20) {
+        teams::sync_tags(game, smp, &players);
+    }
     // Players a mod hides (a staff mod's vanish) are neither announced nor
     // counted.
     let vanished: HashSet<u128> = players
@@ -8005,6 +8008,7 @@ pub fn closed() {
         save_now(smp);
     }
     *state = None;
+    teams::closed();
 }
 
 #[cfg(test)]
